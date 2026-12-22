@@ -348,13 +348,13 @@ footer p{margin:6px 0;font-size:15px}
 <!-- NEW ARRIVALS: newest first. "price" e.g. "$45"; "buy" = the item's online checkout link. With a link the button becomes Buy now. -->
 <script id="photos" type="application/json">{"new-arrivals": [{"title": "Peach Blossom & Nectar Basket", "photos": ["img/new-peach-blossom-basket.jpg"], "desc": "Candle and body care tucked in with peach flowers in a lined basket.", "wide": true, "price": "", "buy": ""},
  {"title": "A Thousand Wishes Basket", "photos": ["img/new-thousand-wishes-basket.jpg"], "desc": "Candle and body care with purple flowers, wrapped and ready to give.", "wide": true, "price": "", "buy": ""},
- {"title": "Champagne Toast Gift Box", "photos": ["img/new-champagne-toast.jpg"], "desc": "Fragrance mist, body cream and hand gel in a clear gift box.", "wide": false, "price": "", "buy": ""},
- {"title": "Winter Candy Apple Gift Box", "photos": ["img/new-winter-candy-apple.jpg"], "desc": "Fragrance mist, body cream and hand gel, finished with red ribbon.", "wide": false, "price": "", "buy": ""},
+ {"title": "Champagne Toast Gift Box", "photos": ["img/new-champagne-toast.jpg"], "desc": "Fragrance mist, body cream and hand gel in a clear gift box.", "wide": false, "price": "$20", "buy": ""},
+ {"title": "Winter Candy Apple Gift Box", "photos": ["img/new-winter-candy-apple.jpg"], "desc": "Fragrance mist, body cream and hand gel, finished with red ribbon.", "wide": false, "price": "$20", "buy": ""},
  {"title": "A Thousand Wishes Gift Jar", "photos": ["img/new-thousand-wishes-jar.jpg"], "desc": "Candle, fragrance mist and hand gel in a round jar with a gold lid.", "wide": false, "price": "", "buy": ""},
- {"title": "Into the Night Gift Box", "photos": ["img/new-into-the-night.jpg"], "desc": "Body cream and fragrance mist in a clear gift box.", "wide": false, "price": "", "buy": ""},
- {"title": "Warm Vanilla Sugar Gift Box", "photos": ["img/new-warm-vanilla-sugar.jpg"], "desc": "Fragrance mist and body care in a clear gift box.", "wide": false, "price": "", "buy": ""},
- {"title": "Gingham Gorgeous Gift Set", "photos": ["img/new-gingham-gorgeous.jpg"], "desc": "Body cream, fragrance mist and hand sanitizer spray.", "wide": false, "price": "", "buy": ""},
- {"title": "Blue Ribbon Gift Box", "photos": ["img/new-blue-gift-box.jpg"], "desc": "Fragrance mist, body cream and hand gel, finished with blue ribbon.", "wide": false, "price": "", "buy": ""}],
+ {"title": "Into the Night Gift Box", "photos": ["img/new-into-the-night.jpg"], "desc": "Body cream and fragrance mist in a clear gift box.", "wide": false, "price": "$20", "buy": ""},
+ {"title": "Warm Vanilla Sugar Gift Box", "photos": ["img/new-warm-vanilla-sugar.jpg"], "desc": "Fragrance mist and body care in a clear gift box.", "wide": false, "price": "$20", "buy": ""},
+ {"title": "Gingham Gorgeous Gift Set", "photos": ["img/new-gingham-gorgeous.jpg"], "desc": "Body cream, fragrance mist and hand sanitizer spray.", "wide": false, "price": "$20", "buy": ""},
+ {"title": "Blue Ribbon Gift Box", "photos": ["img/new-blue-gift-box.jpg"], "desc": "Fragrance mist, body cream and hand gel, finished with blue ribbon.", "wide": false, "price": "$20", "buy": ""}],
 "party-favors": [{"title": "Mickey Mouse Clubhouse Birthday Favors", "photos": ["img/favors-mickey-1.jpg", "img/favors-mickey-2.jpg", "img/favors-mickey-3.jpg"]}, {"title": "Pink Satin Ribbon Favor Boxes", "photos": ["img/favors-pink-box.jpg"]}], "buffets": [{"title": "Pink & Sage Celebration Setup", "photos": ["img/buffet-pink-sage-1.jpg", "img/buffet-pink-sage-2.jpg", "img/favors-pink-box.jpg"]}], "baskets": [{"title": "Sweetest Song Spa Basket", "photos": ["img/basket-sweetest-song.jpg"]}, {"title": "Mother's Day Gift Basket", "photos": ["img/basket-mothers-day.jpg"]}, {"title": "Teddy Bear & Chocolates Gift", "photos": ["img/basket-teddy.jpg"]}, {"title": "Holiday Gift Baskets", "photos": ["img/basket-holiday-1.jpg", "img/basket-holiday-2.jpg"]}, {"title": "Corporate & Spirits Baskets", "photos": ["img/basket-corporate-1.jpg", "img/basket-corporate-2.jpg", "img/basket-corporate-3.jpg", "img/basket-corporate-4.jpg"]}], "holiday-decor": [{"title": "Black & Silver Bling Christmas", "photos": ["img/holiday-ornament.jpg", "img/holiday-trees.jpg"]}]}</script>
 <script>
 {
@@ -378,7 +378,7 @@ document.getElementById('doors').innerHTML=CATS.map(c=>{
 /* new arrivals: with a checkout link the button is Buy now, otherwise it opens a text to us */
 const shop=(PH['new-arrivals']||[]).map((a,i)=>{
  const btn=a.buy?'<a class="btn main" href="'+esc(a.buy)+'">Buy now</a>'
-  :'<a class="btn main" href="sms:+19543912943?&amp;body='+encodeURIComponent('Hi! I would like to buy the '+a.title+' from your website. Is it available, and what is the price?')+'" aria-label="Text to buy '+esc(a.title)+'">Text to buy</a>';
+  :'<a class="btn main" href="sms:+19543912943?&amp;body='+encodeURIComponent('Hi! I would like to buy the '+a.title+' from your website'+(a.price?' for '+a.price+'. Is it available?':'. Is it available, and what is the price?'))+'" aria-label="Text to buy '+esc(a.title)+'">Text to buy</a>';
  return '<div class="item'+(a.wide?' wide':'')+'"><button class="tile" data-cat="new-arrivals" data-i="'+i+'" aria-label="See '+esc(a.title)+' up close"><img loading="lazy" src="'+esc(a.photos[0])+'" alt="'+esc(a.title)+'"></button><div class="info"><h3>'+esc(a.title)+'</h3><p>'+esc(a.desc)+'</p>'+(a.price?'<div class="price">'+esc(a.price)+'</div>':'')+btn+'</div></div>';
 }).join('');
 document.querySelectorAll('.js-shop').forEach(e=>e.innerHTML=shop);

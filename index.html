@@ -87,6 +87,7 @@ header{position:sticky;top:0;z-index:20;background:var(--bg);color:var(--ink);bo
 #lbThumbs button.on{opacity:1;box-shadow:0 0 0 3px var(--gold)}
 #lbThumbs img{width:100%;height:100%;object-fit:cover;box-shadow:none;border-radius:0}
 /* new arrivals */
+.btn[hidden]{display:none}
 .shop{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;margin-top:26px}
 .item{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden}
 .item.wide{grid-column:span 2}
@@ -210,7 +211,8 @@ footer p{margin:6px 0;font-size:15px}
    <h2>New Arrivals</h2>
    <p style="color:var(--soft);margin:8px 0 0">Gift sets that are ready to go. Tap a picture to see it up close.</p>
    <div class="shop js-shop"></div>
-   <p class="note" style="margin:22px 0 0;font-size:15px"><b>Local pickup</b> at a public meeting spot in the Miramar area. We'll text you the place and time after you order.</p>
+   <a class="btn main js-store" href="#new-arrivals" hidden style="margin-top:22px">Shop all and buy online</a>
+  <p class="note" style="margin:22px 0 0;font-size:15px"><b>Local pickup</b> at a public meeting spot in the Miramar area. We'll text you the place and time after you order.</p>
   </div>
  </div>
  <div class="band">
@@ -256,6 +258,7 @@ footer p{margin:6px 0;font-size:15px}
  <div class="band phead"><div class="wrap"><span class="script">New Arrivals</span><p>Gift sets that are ready to go. Tap a picture to see it up close.</p></div></div>
  <div class="gems"></div>
  <div class="band"><div class="wrap"><div class="shop js-shop" style="margin-top:0"></div>
+  <a class="btn main js-store" href="#new-arrivals" hidden style="margin-top:22px">Shop all and buy online</a>
   <p class="note" style="margin:22px 0 0;font-size:15px"><b>Local pickup</b> at a public meeting spot in the Miramar area. We'll text you the place and time after you order.</p>
   <p class="note" style="margin:24px 0 0">Gift sets are put together by Petite Party-Planning. We are not affiliated with Bath &amp; Body Works.</p></div></div>
 </section>
@@ -384,6 +387,9 @@ const shop=(PH['new-arrivals']||[]).map((a,i)=>{
  return '<div class="item'+(a.wide?' wide':'')+'"><button class="tile" data-cat="new-arrivals" data-i="'+i+'" aria-label="See '+esc(a.title)+' up close"><img loading="lazy" src="'+esc(a.photos[0])+'" alt="'+esc(a.title)+'"></button><div class="info"><h3>'+esc(a.title)+'</h3><p>'+esc(a.desc)+'</p>'+(a.price?'<div class="price">'+esc(a.price)+'</div>':'')+btn+'</div></div>';
 }).join('');
 document.querySelectorAll('.js-shop').forEach(e=>e.innerHTML=shop);
+/* Square store address. While it is empty the "Shop all" button stays hidden. */
+const STORE='';
+if(STORE)document.querySelectorAll('.js-store').forEach(e=>{e.href=STORE;e.hidden=false;});
 
 CATS.forEach(c=>{
  const list=PH[c.id]||[];const total=list.reduce((s,a)=>s+a.photos.length,0);

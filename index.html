@@ -4,301 +4,169 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Petite Party-Planning</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Playfair+Display:wght@600;700&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<meta name="description" content="Gift baskets, party favors, buffet tables and holiday decor for Miami-Dade and Broward.">
 <style>
-/* VOICE: glamorous, warm, girly-luxe — a party planner's boutique
-   IDEA: a jewelry box / glitter gift box: pink satin with rhinestone trim
-   PICTURE: a sparkling dessert-buffet scene with balloons, a tiered cake and a gift basket
-   COLOUR and TYPE: hot pink + blush + champagne gold glitter; Pinyon Script logo, Playfair titles, Jost body
-   LAYOUT: sticky jeweled nav, hero scene, three category doors, gallery pages, contact form */
-:root{color-scheme:light dark;
---bg:light-dark(#ffffff,#17141a);--card:light-dark(#faf8f9,#221e24);--ink:light-dark(#26202a,#f4eff2);--soft:light-dark(#6b6169,#c4b8c0);
---pink:#e6197a;--hot:light-dark(#d1046b,#ff4f9e);--blush:light-dark(#f8eef3,#33262e);--gold:#d9b25f;--goldhi:#fff1c1;--line:light-dark(#ebe2e7,#3a3238)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+@font-face{font-family:Bricolage;src:url(fonts/bricolage.woff2) format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:Figtree;src:url(fonts/figtree.woff2) format("woff2");font-weight:300 900;font-display:swap}
+:root{color-scheme:light;--pink:#ff9fcf;--cherry:#d1005c;--blush:#fff0f7;--ink:#000;--soft:#5a4a53;--line:#ecd9e3;--white:#fff;--gut:max(5vw,18px);--disp:Bricolage,system-ui,sans-serif}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:80px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Jost,system-ui,sans-serif;overflow-x:clip}
-a{color:inherit}
-.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
-.wrap{max-width:1240px;margin:0 auto}
-h1,h2,h3{font-family:"Playfair Display",Georgia,serif;line-height:1.08;text-wrap:balance;margin:0}
-h2{font-size:clamp(30px,4.4vw,46px)}
-.script{font-family:"Pinyon Script",cursive;font-weight:400}
-/* rhinestone trim */
-.gems{height:14px;background:radial-gradient(circle at 7px 7px,#fff 0 1.5px,var(--goldhi) 2px,var(--gold) 4px,transparent 5px) 0 0/14px 14px repeat-x}
-/* nav */
-header{position:sticky;top:0;z-index:20;background:var(--bg);color:var(--ink);box-shadow:0 2px 14px #00000014}
-.nav{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:8px max(5vw,16px);max-width:1340px;margin:0 auto}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;margin-right:auto}
-.brand svg{width:46px;height:46px;flex:none;filter:drop-shadow(0 1px 3px #0002)}
-.brand b{font-family:"Pinyon Script",cursive;font-size:30px;font-weight:400;line-height:1;white-space:nowrap;color:var(--hot)}
-.links{display:flex;gap:4px;flex-wrap:wrap}
-.links a{text-decoration:none;padding:10px 14px;border-radius:999px;font-weight:500;font-size:15px;min-height:44px;display:inline-flex;align-items:center;white-space:nowrap}
-.links a:hover,.links a[aria-current=page]{color:var(--hot);box-shadow:inset 0 -2px 0 var(--gold);border-radius:0}
-.links a.cta{background:linear-gradient(135deg,#ff4f9e,#d1046b);color:#fff;border-radius:999px;box-shadow:none}
-.burger{display:none;width:48px;height:48px;border:0;border-radius:14px;background:none;color:var(--hot);cursor:pointer;place-items:center;padding:0}
-.burger svg{width:28px;height:28px}
-.burger:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-@media(max-width:1080px){.nav{flex-wrap:nowrap;position:relative}.burger{display:grid;flex:none}
-.links{display:none;position:absolute;top:100%;left:0;right:0;z-index:5;flex-direction:column;flex-wrap:nowrap;gap:0;background:var(--bg);padding:8px max(5vw,16px) 18px;box-shadow:0 16px 30px #00000029;border-top:1px solid var(--line);max-height:calc(100vh - 80px);overflow-y:auto}
+[hidden]{display:none!important}
+html{scroll-padding-top:80px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--white);color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}img{display:block}
+h1,h2,h3{font-family:var(--disp);font-weight:700;line-height:1;letter-spacing:-.025em;text-wrap:balance;margin:0}
+h2{font-size:clamp(36px,5.4vw,64px)}
+p{margin:0}
+.wrap{max-width:1320px;margin:0 auto;padding-inline:var(--gut)}
+.sec{padding-block:clamp(56px,8vw,112px)}
+.lead{font-size:18px;color:var(--soft);margin-top:14px;max-width:38em}
+:focus-visible{outline:3px solid #000;outline-offset:3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:12px 24px;border:2px solid #000;border-radius:12px;background:none;color:#000;font:600 17px Figtree,sans-serif;text-decoration:none;cursor:pointer}
+.btn.main{background:#000;color:#fff}
+.btn:hover{background:var(--cherry);border-color:var(--cherry);color:#fff}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+/* header */
+header{position:sticky;top:0;z-index:20;background:var(--pink)}
+.nav{display:flex;align-items:center;gap:20px;position:relative;max-width:1320px;margin:0 auto;padding:10px var(--gut);min-height:68px}
+.brand{font:800 24px/1 var(--disp);letter-spacing:-.03em;text-decoration:none;margin-right:auto;white-space:nowrap;padding-block:12px}
+.links{display:flex;gap:2px;align-items:center}
+.links a{text-decoration:none;padding:12px;font-weight:500;font-size:16px;white-space:nowrap}
+.links a:hover,.links a[aria-current=page]{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:7px}
+.links a.cta{background:#000;color:#fff;border-radius:12px;padding:12px 18px;margin-left:8px;text-decoration:none}
+.burger{display:none;width:48px;height:48px;margin-right:-10px;border:0;background:none;color:#000;cursor:pointer;place-items:center;padding:0}
+.burger svg{width:30px;height:30px}
+@media(max-width:1080px){.burger{display:grid}
+.links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;background:var(--pink);padding:4px var(--gut) 24px;max-height:calc(100vh - 68px);overflow-y:auto}
 .links.open{display:flex}
-.links a{font-size:18px;min-height:52px;padding:10px 8px;border-bottom:1px solid var(--line);border-radius:0}
-.links a.cta{justify-content:center;margin-top:14px;border-bottom:0}}
+.links a{font:700 30px/1.1 var(--disp);letter-spacing:-.02em;padding:13px 0}
+.links a.cta{font:600 18px Figtree,sans-serif;letter-spacing:0;text-align:center;margin:14px 0 0;padding:16px}}
 /* hero */
-.hero{background:radial-gradient(90% 80% at 85% 15%,var(--blush),transparent 65%),var(--bg);position:relative;overflow:hidden}
-.hgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,56px);align-items:center}
-.hero h1{font-size:clamp(40px,6vw,60px)}
-.hero h1 .script{display:block;color:var(--hot);font-size:1.25em;line-height:1}
-.hero p{font-size:18px;color:var(--soft);max-width:34em}
-.pill{display:inline-flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);padding:6px 14px;border-radius:999px;font-size:14px;color:var(--soft)}
-.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 24px;border-radius:999px;border:0;font:600 16px Jost,sans-serif;text-decoration:none;cursor:pointer;white-space:nowrap}
-.btn.main{background:linear-gradient(135deg,#ff4f9e,#d1046b);color:#fff;box-shadow:0 6px 20px #d1046b55,inset 0 1px 0 #ffffff66}
-.btn.ghost{background:var(--card);color:var(--hot);box-shadow:inset 0 0 0 2px var(--hot)}
-.btn:focus-visible,.links a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.tile:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
-.collage{position:relative;display:grid;grid-template-columns:1.1fr 1fr;grid-template-rows:1fr 1fr;gap:14px;height:clamp(340px,42vw,480px)}
-.collage a{border-radius:22px;overflow:hidden;box-shadow:0 14px 30px #26202a26;border:3px solid #fff;outline:1px solid var(--gold)}
-.collage img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}.collage a:hover img{transform:scale(1.04)}
-.collage .c1{grid-row:1/3}
-.sp{position:absolute;width:30px;height:30px;animation:tw 2.6s ease-in-out infinite}.s1{top:-12px;left:46%}.s2{bottom:-10px;right:30%;animation-delay:.9s}.s3{top:40%;right:-10px;animation-delay:1.7s}
-@media (prefers-reduced-motion:reduce){.sp{animation:none}}
-@keyframes tw{0%,100%{opacity:.25;transform:scale(.6)}50%{opacity:1;transform:scale(1.1)}}
-/* category doors */
-.doors{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;margin-top:28px}
-.door{position:relative;display:block;text-decoration:none;background:var(--card);border-radius:26px;padding:22px;box-shadow:0 10px 30px #c205621f;border:1px solid var(--line);transition:transform .2s}
-.door:hover{transform:translateY(-4px)}
-.door svg{width:100%;height:auto;display:block;border-radius:18px;background:var(--blush)}
-.door h3{font-size:26px;margin-top:16px}
-.door p{margin:6px 0 0;color:var(--soft);font-size:15px}
-.door img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:18px;display:block}
-@media(max-width:1100px) and (min-width:861px){.doors{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.door .go{display:inline-block;margin-top:12px;color:var(--hot);font-weight:600}
-/* gallery pages */
-.page{display:none}.page.on{display:block}
-.phead{background:linear-gradient(135deg,#221b22,#3a2d36);color:#fff;position:relative}
-.phead .script{color:#ff8cc0}
-.phead .script{font-size:clamp(46px,7vw,72px);line-height:1;display:block}
-.phead p{max-width:40em;font-size:18px;opacity:.95;margin:10px 0 0}
-.phead .count{display:inline-block;margin-top:14px;background:#ffffff26;padding:4px 14px;border-radius:999px;font-size:14px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(220px,46%),1fr));gap:14px}
-.tile{position:relative;aspect-ratio:1;border-radius:18px;overflow:hidden;background:var(--blush);border:0;padding:0;cursor:zoom-in;box-shadow:0 0 0 2px var(--line)}
-.tile img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}
-.tile:hover img{transform:scale(1.05)}
-.tile .badge{position:absolute;top:10px;right:10px;background:#0000008c;color:#fff;font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px;display:flex;gap:6px;align-items:center}
-.tile .cap{position:absolute;inset:auto 0 0 0;padding:28px 12px 10px;background:linear-gradient(transparent,#000b);color:#fff;font-weight:500;font-size:15px;text-align:left}
-#lbHead{position:absolute;top:18px;left:16px;right:72px;color:#fff;font-weight:600}
-#lbHead span{display:block;font-weight:400;font-size:14px;opacity:.8}
-#lbThumbs{position:absolute;left:0;right:0;bottom:10px;display:flex;gap:8px;overflow-x:auto;padding:0 16px;justify-content:safe center}
-#lbThumbs button{position:static;flex:none;width:54px;height:54px;border-radius:10px;padding:0;overflow:hidden;opacity:.55;background:#fff}
-#lbThumbs button.on{opacity:1;box-shadow:0 0 0 3px var(--gold)}
-#lbThumbs img{width:100%;height:100%;object-fit:cover;box-shadow:none;border-radius:0}
-/* new arrivals */
-.btn[hidden]{display:none}
-.shop{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;margin-top:26px}
-.item{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden}
+.hero{background:var(--pink);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:stretch}
+.hero .say{padding:clamp(28px,6vw,96px) clamp(24px,4vw,64px) clamp(36px,6vw,96px) max(var(--gut),calc((100vw - 1320px)/2 + var(--gut)));align-self:center}
+.hero h1{font-size:clamp(46px,6vw,92px);font-weight:800;line-height:.94;letter-spacing:-.04em}
+.hero p{font-size:19px;margin-top:22px;max-width:30em}
+.hero .pic{position:relative;display:block;min-height:clamp(420px,52vw,680px)}
+.hero .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+/* gift tag: the one ornament */
+.tag{position:absolute;top:18px;right:16px;z-index:1;background:#fff;color:#000;font:700 21px/1 var(--disp);padding:12px 16px 12px 34px;transform:rotate(-5deg);clip-path:polygon(16px 0,100% 0,100% 100%,16px 100%,0 50%);-webkit-mask:radial-gradient(circle at 20px 50%,transparent 4.5px,#000 5px);mask:radial-gradient(circle at 20px 50%,transparent 4.5px,#000 5px)}
+.hero .tag{font-size:clamp(28px,3.4vw,46px);top:auto;bottom:28px;right:24px;padding:16px 24px 16px 46px}
+.hero .tag{clip-path:polygon(22px 0,100% 0,100% 100%,22px 100%,0 50%)}
+/* shop */
+.shop{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px 20px;margin-top:40px}
+.item{display:flex;flex-direction:column;cursor:pointer}
+.item:hover h3{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
 .item.wide{grid-column:span 2}
-.item .tile{aspect-ratio:4/5;border-radius:0;box-shadow:none;width:100%}.item.wide .tile{aspect-ratio:3/2}
-.item .info{display:flex;flex-direction:column;flex:1;padding:16px}
-.item h3{font-size:20px}.item p{margin:6px 0 14px;font-size:15px;color:var(--soft)}
-.item .price{font-weight:600;font-size:18px;margin:-6px 0 12px}
-.item .btn{margin-top:auto;min-height:44px;padding:10px 14px}
-@media(max-width:1000px){.shop{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:600px){.shop{gap:12px}.item .info{padding:12px}.item h3{font-size:17px}.item p{font-size:14px}}
-/* marketing */
-.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:26px;counter-reset:s}
-.step{background:var(--card);border-radius:22px;padding:22px;border:1px solid var(--line)}
-.step b{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,#ff4f9e,#d1046b);color:#fff;font:700 20px "Playfair Display",serif;box-shadow:0 0 0 3px var(--goldhi),0 0 0 5px var(--gold)}
-.step h3{font-size:22px;margin:14px 0 6px}.step p{margin:0;color:var(--soft)}
-.why{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:26px}
-.why div{padding:18px;border-radius:20px;background:var(--card);border:1px solid var(--line);border-top:3px solid var(--gold)}
-.why h3{font-size:19px;margin-bottom:4px}.why p{margin:0;font-size:15px;color:var(--soft)}
-.ctaband{background:linear-gradient(135deg,#1c171c,#352a33);color:#fff;text-align:center;position:relative;overflow:hidden}
-.ctaband h2{color:#fff}.ctaband p{color:#ffd3e6;max-width:36em;margin:10px auto 0;font-size:18px}
-.ctaband .btns{justify-content:center}
-@media(max-width:860px){.steps{grid-template-columns:minmax(0,1fr)}.why{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:420px){.why{grid-template-columns:minmax(0,1fr)}}
-.empty{text-align:center;padding:40px 20px;border:2px dashed var(--line);border-radius:26px;background:var(--card)}
-.empty svg{width:120px;height:120px}
-.empty h3{font-size:26px;margin:8px 0}
-.empty p{color:var(--soft);margin:0 auto;max-width:32em}
-.other{display:flex;gap:10px;flex-wrap:wrap;margin-top:30px;align-items:center}
-/* lightbox */
-#lb{position:fixed;inset:0;z-index:50;background:#111e;display:none;align-items:center;justify-content:center;padding:60px 16px 140px}
-#lb.single{padding-bottom:84px}
-#lb.on{display:flex}
-#lb img{max-width:100%;max-height:100%;border-radius:14px;box-shadow:0 0 0 3px var(--gold),0 20px 60px #000a}
-#lb button{position:absolute;width:48px;height:48px;border-radius:50%;border:0;background:#fff;color:#c20562;font-size:24px;cursor:pointer}
-#lbX{top:12px;right:12px}
-#lbOrder{position:absolute;bottom:76px;left:50%;transform:translateX(-50%);box-shadow:0 6px 20px #0006}
-#lb.single #lbOrder{bottom:20px}#lbP{left:10px;top:50%}#lbN{right:10px;top:50%}
+.ph{position:relative}
+.tile{display:block;position:relative;width:100%;border:0;padding:0;background:#000;cursor:zoom-in;overflow:hidden;aspect-ratio:1}
+.tile img{width:100%;height:100%;object-fit:cover}
+.item .tile{aspect-ratio:4/5;border-radius:6px}.item.wide .tile{aspect-ratio:3/2}
+.item h3{font-size:21px;line-height:1.1;margin-top:16px}
+.item p{font-size:16px;color:var(--soft);margin:6px 0 0}
+.item.wide h3{font-size:clamp(22px,2.4vw,30px)}
+.custom{background:var(--pink);border-radius:6px;padding:22px;display:flex;flex-direction:column;justify-content:space-between;gap:24px;text-decoration:none}
+.custom h3{font-size:clamp(25px,2.6vw,36px);margin:0}
+.custom:hover{background:#ff86c2}
+.custom span{font-weight:600;text-decoration:underline;text-underline-offset:4px}
+.after{margin-top:40px;padding-top:22px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:18px 28px;align-items:center}
+.after p{color:var(--soft);font-size:16px;max-width:44em}
+/* what we make */
+.make{background:var(--blush)}
+.rows{margin-top:36px;border-top:2px solid #000}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 328px;gap:28px;align-items:center;padding:20px 0;border-bottom:2px solid #000;text-decoration:none}
+.row h3{font-size:clamp(29px,4.4vw,56px)}
+.row:hover h3{color:var(--cherry)}
+.row p{color:var(--soft)}
+.row .th{display:flex;gap:8px;justify-content:flex-end}.row .th img{width:104px;height:128px;object-fit:cover;border-radius:4px}
+/* steps */
+.steps{list-style:none;padding:0;margin:40px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px}
+.steps b{display:block;font:800 72px/1 var(--disp);color:var(--cherry);letter-spacing:-.05em}
+.steps h3{font-size:25px;margin:10px 0 8px}.steps p{color:var(--soft)}
+.ask{background:var(--pink)}
+.ask .wrap{display:flex;flex-wrap:wrap;gap:28px;justify-content:space-between;align-items:flex-end}
+.ask h2{max-width:11em}.ask .btns{margin-top:0}
+/* inner pages */
+.page{display:none}.page.on{display:block}
+.phead{background:var(--pink);padding-block:clamp(36px,6vw,80px)}
+.phead h1{font-size:clamp(46px,8vw,112px);font-weight:800;letter-spacing:-.045em;line-height:.92}
+.phead p{font-size:19px;margin-top:18px;max-width:36em}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(230px,46%),1fr));gap:30px 18px}
+.grid .tile{aspect-ratio:4/5;border-radius:6px}
+.grid figcaption{font-weight:600;margin-top:10px;line-height:1.3}.grid figcaption span{display:block;font-weight:400;font-size:15px;color:var(--soft)}
+figure{margin:0}
+.more{display:flex;flex-wrap:wrap;gap:10px;margin-top:56px}
 /* contact */
-.cgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(20px,4vw,48px);align-items:start}
-.card{background:var(--card);border-radius:26px;padding:clamp(20px,3vw,32px);border:1px solid var(--line);box-shadow:0 10px 30px #c205621a}
-.reach{display:grid;gap:12px;margin-top:20px}
-.reach a{display:flex;align-items:center;gap:14px;text-decoration:none;padding:14px 16px;border-radius:18px;background:var(--bg);border:1px solid var(--line);min-height:56px}
-.reach a span{display:block;font-size:13px;color:var(--soft)}
-.reach a b{font-size:18px;white-space:nowrap}
-.ic{width:40px;height:40px;flex:none;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#ff4f9e,#d1046b);color:#fff}
-.ic svg{width:20px;height:20px}
-form{display:grid;gap:14px}
-.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
-label{display:grid;gap:6px;font-weight:500;font-size:15px}
-input,select,textarea{font:16px Jost,sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;min-height:48px;width:100%}
-textarea{min-height:110px;resize:vertical}
-fieldset{border:1.5px solid var(--line);border-radius:14px;padding:10px 14px 14px;margin:0}
-legend{font-weight:500;font-size:15px;padding:0 6px}
-.checks{display:flex;flex-wrap:wrap;gap:8px}
-.checks label{display:flex;align-items:center;gap:8px;font-weight:400;background:var(--bg);padding:8px 14px;border-radius:999px;border:1px solid var(--line);min-height:44px;cursor:pointer}
-.checks input{width:18px;height:18px;min-height:0;accent-color:var(--pink)}
-#done{display:none;border-radius:18px;padding:18px;background:var(--blush)}
-#done.on{display:block}
-#done pre{white-space:pre-wrap;font:14px/1.5 Jost,sans-serif;background:var(--card);padding:12px;border-radius:12px;margin:10px 0}
-.note{font-size:13px;color:var(--soft)}
-footer{background:#1c171c;color:#e8dde3;text-align:center}
-footer .script{font-size:38px;color:#fff}
-footer p{margin:6px 0;font-size:15px}
-@media(max-width:860px){.hgrid,.cgrid{grid-template-columns:minmax(0,1fr)}.doors{grid-template-columns:minmax(0,1fr)}.door{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;align-items:center}.door h3{margin-top:0}}
-@media(max-width:600px){.nav{gap:4px;padding-block:6px}.brand svg{width:38px;height:38px}.brand b{font-size:24px}.two{grid-template-columns:minmax(0,1fr)}.door{grid-template-columns:90px minmax(0,1fr);padding:14px}.door h3{font-size:22px}}
+.cgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(40px,6vw,96px);align-items:start}
+.cgrid h2{font-size:34px}
+.reach{margin-top:20px;border-top:2px solid #000}
+.reach a{display:block;padding:16px 0;border-bottom:1px solid var(--line);text-decoration:none;color:var(--soft)}
+.reach b{display:block;color:#000;font:700 24px/1.2 var(--disp);letter-spacing:-.02em}
+.reach a:hover b{color:var(--cherry)}
+form{display:grid;gap:18px;margin-top:20px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+label{display:grid;gap:6px;font-weight:600;font-size:16px}
+input,select,textarea{font:17px Figtree,sans-serif;color:#000;background:#fff;border:1.5px solid #8d7a85;border-radius:10px;padding:12px 14px;min-height:50px;width:100%}
+textarea{min-height:120px;resize:vertical}
+fieldset{border:0;padding:0;margin:0}legend{font-weight:600;font-size:16px;padding:0;margin-bottom:8px}
+.checks{display:flex;flex-wrap:wrap;gap:10px 22px}
+.checks label{display:flex;align-items:center;gap:9px;font-weight:400;min-height:44px;cursor:pointer}
+.checks input{width:22px;height:22px;min-height:0;accent-color:var(--cherry)}
+#done{display:none;margin-top:24px;padding:22px;background:var(--blush);border-radius:10px}#done.on{display:block}
+#done pre{white-space:pre-wrap;font:16px/1.5 Figtree,sans-serif;margin:12px 0}
+.note{font-size:15px;color:var(--soft)}
+footer{background:#000;color:#fff;padding-block:56px}
+footer .big{font:800 clamp(36px,8.6vw,124px)/.9 var(--disp);letter-spacing:-.05em;color:var(--pink)}
+footer p{margin-top:22px;display:flex;flex-wrap:wrap;gap:6px 28px;align-items:center}footer a{padding-block:8px}
+/* photo viewer */
+#lb{position:fixed;inset:0;z-index:50;background:#000;display:none;align-items:center;justify-content:center;padding:72px 16px 150px}
+#lb.single{padding-bottom:100px}#lb.buy{padding-top:132px}#lb.buy #lbHead{font:700 24px/1.15 var(--disp);letter-spacing:-.02em}#lb.buy #lbHead span{font:400 16px/1.4 Figtree,sans-serif;letter-spacing:0;margin-top:6px;opacity:1;max-width:34em}#lb.on{display:flex}
+#lb>img{max-width:100%;max-height:100%}
+#lb :focus-visible{outline-color:var(--pink)}
+#lb button{position:absolute;width:48px;height:48px;border-radius:50%;border:0;background:#fff;color:#000;font-size:24px;cursor:pointer}
+#lbX{top:12px;right:14px}#lbP{left:10px;top:50%}#lbN{right:10px;top:50%}
+#lbHead{position:absolute;top:14px;left:18px;right:76px;color:#fff;font-weight:600}#lbHead span{display:block;font-weight:400;font-size:15px;opacity:.8}
+#lbThumbs{position:absolute;left:0;right:0;bottom:10px;display:flex;gap:8px;overflow-x:auto;padding:4px 16px;justify-content:safe center}
+#lbThumbs button{position:static;flex:none;width:54px;height:54px;border-radius:4px;padding:0;overflow:hidden;opacity:.55}#lbThumbs button.on{opacity:1;outline:3px solid var(--pink)}
+#lbThumbs img{width:100%;height:100%;object-fit:cover}
+#lbOrder{position:absolute;bottom:82px;left:50%;transform:translateX(-50%);background:var(--pink);border-color:var(--pink);color:#000;white-space:nowrap}#lb.single #lbOrder{bottom:24px}
+@media(max-width:1000px){.shop{grid-template-columns:repeat(2,minmax(0,1fr))}.row{grid-template-columns:minmax(0,1fr) auto}.row p{display:none}}
+@media(max-width:800px){.hero{grid-template-columns:minmax(0,1fr)}.hero .say{padding:22px var(--gut) 30px}.hero .pic{min-height:0;aspect-ratio:3/2}.hero .tag{bottom:16px;right:14px}
+.steps,.cgrid{grid-template-columns:minmax(0,1fr)}.steps{gap:28px}.steps li{display:grid;grid-template-columns:62px minmax(0,1fr);column-gap:10px}.steps b{grid-row:1/3;font-size:60px}.steps h3{margin-top:4px}}
+@media(max-width:600px){.shop{gap:32px 14px}.item h3{font-size:19px}.item p{font-size:15px}.tag{font-size:18px;top:12px;right:10px;padding:10px 12px 10px 30px}.custom{padding:16px}
+.row .th img{width:62px;height:78px}.row .th img:nth-child(n+3){display:none}.row{gap:14px;padding:14px 0}.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:380px){.brand{font-size:21px}.row .th img:nth-child(n+2){display:none}}
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
- <defs>
-  <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff1c1"/><stop offset=".5" stop-color="#d9b25f"/><stop offset="1" stop-color="#a87b2a"/></linearGradient>
-  <linearGradient id="pk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff8cc0"/><stop offset="1" stop-color="#d1046b"/></linearGradient>
-  <linearGradient id="bl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe0ee"/><stop offset="1" stop-color="#f7a9cb"/></linearGradient>
-  <symbol id="spark" viewBox="-10 -10 20 20"><path d="M0-10C1-2 2-1 10 0 2 1 1 2 0 10-1 2-2 1-10 0-2-1-1-2 0-10Z" fill="url(#gold)"/></symbol>
-  <symbol id="balloon" viewBox="0 0 40 70"><path d="M20 50c-1 8 4 12-2 20" stroke="#d9b25f" stroke-width="1.2" fill="none"/><ellipse cx="20" cy="24" rx="18" ry="22" fill="currentColor"/><ellipse cx="13" cy="15" rx="5" ry="8" fill="#fff" opacity=".45"/><path d="M17 46h6l-3 4z" fill="currentColor"/></symbol>
- </defs>
-</svg>
-
-<header>
- <nav class="nav" aria-label="Main">
-  <a class="brand" href="#home" aria-label="Petite Party-Planning home">
-   <svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="27" fill="#fff"/><circle cx="30" cy="30" r="27" fill="none" stroke="url(#gold)" stroke-width="3"/><g fill="#ff4f9e"><circle cx="30" cy="6" r="4"/><circle cx="51" cy="18" r="3.5"/><circle cx="51" cy="42" r="3.5"/><circle cx="30" cy="54" r="4"/><circle cx="9" cy="42" r="3.5"/><circle cx="9" cy="18" r="3.5"/></g><text x="30" y="38" text-anchor="middle" font-family="Pinyon Script,cursive" font-size="24" fill="#d1046b">Pp</text></svg>
-   <b>Petite Party-Planning</b>
-  </a>
-  <button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
-  <div class="links" id="menu">
-   <a href="#new-arrivals">New Arrivals</a>
-   <a href="#party-favors">Party Favors</a>
-   <a href="#buffets">Buffet Designs</a>
-   <a href="#baskets">Baskets</a>
-   <a href="#holiday-decor">Holiday Decor</a>
-   <a href="#contact" class="cta">Book Your Event</a>
-  </div>
- </nav>
- <div class="gems"></div>
-</header>
-
+<header><nav class="nav" aria-label="Main">
+ <a class="brand" href="#home">Petite Party-Planning</a>
+ <button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+ <div class="links" id="menu"><a href="#new-arrivals">New arrivals</a><a href="#party-favors">Party favors</a><a href="#buffets">Buffet designs</a><a href="#baskets">Baskets</a><a href="#holiday-decor">Holiday decor</a><a href="#contact" class="cta">Plan my event</a></div>
+</nav></header>
 <main>
-<!-- HOME -->
 <section class="page" id="p-home">
- <div class="band hero">
-  <div class="wrap hgrid">
-   <div>
-    <span class="pill">✦ Servicing Miami-Dade &amp; Broward</span>
-    <h1 style="margin-top:16px"><span class="script">Petite</span>Party-Planning</h1>
-    <p>Custom party favors, show-stopping table and buffet designs, handmade gift baskets and glam holiday decor — every piece made to order and finished with a little extra sparkle.</p>
-    <div class="btns">
-     <a class="btn main" href="#new-arrivals">Shop new arrivals</a>
-     <a class="btn ghost" href="#contact">Plan my event</a>
-    </div>
-   </div>
-   <div class="collage" aria-label="Our work">
-    <a href="#baskets" class="c1"><img src="img/basket-sweetest-song.jpg" alt="Sweetest Song spa gift basket"></a>
-    <a href="#buffets" class="c2"><img src="img/buffet-pink-sage-1.jpg" alt="Pink and sage party table setup"></a>
-    <a href="#party-favors" class="c3"><img src="img/favors-mickey-1.jpg" alt="Mickey Mouse Clubhouse party favor bags"></a>
-    </div>
-  </div>
+ <div class="hero">
+  <div class="say"><h1>We make the basket, the favors and the whole table.</h1>
+   <p>Gift baskets, party favors, buffet tables and holiday decor for Miami-Dade and Broward.</p>
+   <div class="btns"><a class="btn main" href="#new-arrivals">Shop new arrivals</a><a class="btn" href="#contact">Plan my event</a></div></div>
+  <a class="pic" href="#new-arrivals"><img src="img/new-peach-blossom-basket.jpg" alt="Peach Blossom and Nectar gift basket with peach roses"><span class="tag">$125</span></a>
  </div>
- <div class="gems"></div>
- <div class="band" style="padding-bottom:0">
-  <div class="wrap">
-   <h2>New Arrivals</h2>
-   <p style="color:var(--soft);margin:8px 0 0">Gift sets that are ready to go. Tap a picture to see it up close.</p>
-   <div class="shop js-shop"></div>
-   <a class="btn main js-store" href="#new-arrivals" hidden style="margin-top:22px">Shop all and buy online</a>
-  <p class="note" style="margin:22px 0 0;font-size:15px"><b>Local pickup</b> at a public meeting spot in the Miramar area. We'll text you the place and time after you order.</p>
-  </div>
- </div>
- <div class="band">
-  <div class="wrap">
-   <h2>Our Signature Creations</h2>
-   <p style="color:var(--soft);margin:8px 0 0">A look at past events and custom pieces from our team. Tap a category to explore.</p>
-   <div class="doors" id="doors"></div>
-  </div>
- </div>
- <div class="band" style="padding-top:0">
-  <div class="wrap">
-   <h2>Why clients choose Petite Party-Planning</h2>
-   <div class="why">
-    <div><h3>Custom, never cookie-cutter</h3><p>Every favor, table and basket is designed around your theme and colors.</p></div>
-    <div><h3>All in one place</h3><p>Favors, table styling, gift baskets and holiday decor from one team — one call does it all.</p></div>
-    <div><h3>Bling on every detail</h3><p>Glam, sparkle and photo-ready touches your guests will want to post.</p></div>
-    <div><h3>Local to you</h3><p>Proudly servicing Miami-Dade and Broward counties.</p></div>
-   </div>
-  </div>
- </div>
- <div class="band" style="background:var(--card);border-block:1px solid var(--line)">
-  <div class="wrap">
-   <h2>How it works</h2>
-   <div class="steps">
-    <div class="step"><b>1</b><h3>Share your vision</h3><p>Send your date, theme, colors and guest count through the event request form.</p></div>
-    <div class="step"><b>2</b><h3>We design it</h3><p>Our team plans your favors, table, baskets or decor to match and confirms the details with you.</p></div>
-    <div class="step"><b>3</b><h3>You celebrate</h3><p>Everything arrives styled and ready, so you can enjoy your party.</p></div>
-   </div>
-  </div>
- </div>
- <div class="band ctaband">
-  <div class="wrap">
-   <span class="script" style="font-size:clamp(44px,6vw,64px);color:#ff8cc0;display:block;line-height:1">Dates fill up fast</span>
-   <h2>Planning a party? Lock in your date.</h2>
-   <p>Birthdays, showers, holidays and every celebration in between — tell us what you're planning today.</p>
-   <div class="btns"><a class="btn main" href="#contact">Request your event</a><a class="btn ghost" href="tel:+19543912943">Call 954.391.2943</a></div>
-  </div>
- </div>
+ <div class="sec"><div class="wrap"><h2>New arrivals</h2><p class="lead">Gift sets that are ready to go. Tap one to see it up close and buy it.</p>
+  <div class="shop js-shop"></div>
+  <div class="after"><a class="btn main js-store" href="#new-arrivals" hidden>Shop all and buy online</a><p>Pick up at a public meeting spot in the Miramar area. We'll text you the place and time after you order. Gift sets are put together by Petite Party-Planning. We are not affiliated with Bath &amp; Body Works.</p></div></div></div>
+ <div class="sec make"><div class="wrap"><h2>Made for your party</h2><div class="rows" id="rows"></div></div></div>
+ <div class="sec"><div class="wrap"><h2>How it works</h2><ol class="steps">
+  <li><b>1</b><h3>Tell us about it</h3><p>Send your date, theme, colors and guest count.</p></li>
+  <li><b>2</b><h3>We design it</h3><p>Our team plans it to match and confirms the details with you.</p></li>
+  <li><b>3</b><h3>You celebrate</h3><p>Everything arrives styled and ready.</p></li></ol></div></div>
+ <div class="sec ask"><div class="wrap"><h2>When is your party?</h2><div class="btns"><a class="btn main" href="#contact">Plan my event</a><a class="btn" href="tel:+19543912943">Call 954.391.2943</a></div></div></div>
 </section>
-
-<!-- CATEGORY PAGES (filled by script) -->
-<section class="page" id="p-new-arrivals">
- <div class="band phead"><div class="wrap"><span class="script">New Arrivals</span><p>Gift sets that are ready to go. Tap a picture to see it up close.</p></div></div>
- <div class="gems"></div>
- <div class="band"><div class="wrap"><div class="shop js-shop" style="margin-top:0"></div>
-  <a class="btn main js-store" href="#new-arrivals" hidden style="margin-top:22px">Shop all and buy online</a>
-  <p class="note" style="margin:22px 0 0;font-size:15px"><b>Local pickup</b> at a public meeting spot in the Miramar area. We'll text you the place and time after you order.</p>
-  <p class="note" style="margin:24px 0 0">Gift sets are put together by Petite Party-Planning. We are not affiliated with Bath &amp; Body Works.</p></div></div>
-</section>
-<section class="page" id="p-party-favors"></section>
-<section class="page" id="p-buffets"></section>
-<section class="page" id="p-baskets"></section>
-<section class="page" id="p-holiday-decor"></section>
-
-<!-- CONTACT -->
-<section class="page" id="p-contact">
- <div class="band phead">
-  <div class="wrap">
-   <span class="script">Let's party</span>
-   <h1 style="font-size:clamp(30px,4.4vw,46px)">Book your upcoming event</h1>
-   <p>Tell us about your celebration and what you need. We service Miami-Dade &amp; Broward.</p>
-  </div>
- </div>
- <div class="gems"></div>
- <div class="band">
-  <div class="wrap cgrid">
-   <div class="card">
-    <h2 style="font-size:30px">Reach us directly</h2>
-    <div class="reach">
-     <a href="tel:+19543912943"><span class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg></span><div><span>Call</span><b>954.391.2943</b></div></a>
-     <a href="sms:+19543912943"><span class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H8l-4 4V6a2 2 0 0 1 2-2z"/></svg></span><div><span>Text</span><b>954.391.2943</b></div></a>
-     <a href="https://www.instagram.com/petitepartyplanning/" target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></span><div><span>Instagram — send a DM</span><b>@petitepartyplanning</b></div></a>
-    </div>
-   </div>
-   <div class="card">
-    <h2 style="font-size:30px">Event request</h2>
-    <p class="note" style="margin:6px 0 16px">Fill this out and tap “Send by text” — it opens a text to our team with all your details filled in.</p>
+<section class="page" id="p-new-arrivals"><div class="phead"><div class="wrap"><h1>New arrivals</h1><p>Gift sets that are ready to go. Tap one to see it up close and buy it.</p></div></div><div class="sec"><div class="wrap"><div class="shop js-shop"></div>
+  <div class="after"><a class="btn main js-store" href="#new-arrivals" hidden>Shop all and buy online</a><p>Pick up at a public meeting spot in the Miramar area. We'll text you the place and time after you order. Gift sets are put together by Petite Party-Planning. We are not affiliated with Bath &amp; Body Works.</p></div></div></div></section>
+<section class="page" id="p-party-favors"></section><section class="page" id="p-buffets"></section><section class="page" id="p-baskets"></section><section class="page" id="p-holiday-decor"></section>
+<section class="page" id="p-contact"><div class="phead"><div class="wrap"><h1>Plan my event</h1><p>Tell us about your celebration and what you need. We serve Miami-Dade and Broward.</p></div></div>
+ <div class="sec"><div class="wrap cgrid">
+  <div><h2>Talk to us</h2><div class="reach"><a href="tel:+19543912943">Call<b>954.391.2943</b></a><a href="sms:+19543912943">Text<b>954.391.2943</b></a><a href="https://www.instagram.com/petitepartyplanning/" target="_blank" rel="noopener">Message us on Instagram<b>@petitepartyplanning</b></a></div></div>
+  <div><h2>Send your event details</h2><p class="lead">Fill this out and tap “Send by text.” It opens a text to our team with your details filled in.</p>
     <form id="f" novalidate>
      <div class="two">
       <label>Your name<input id="fName" required autocomplete="name"></label>
@@ -329,26 +197,17 @@ footer p{margin:6px 0;font-size:15px}
      <button class="btn main" type="submit">Review my request</button>
     </form>
     <div id="done" aria-live="polite">
-     <b>Your request is ready ✦</b>
+     <b>Your request is ready</b>
      <pre id="sum"></pre>
      <div class="btns" style="margin-top:6px">
       <a class="btn main" id="smsBtn" href="sms:+19543912943">Send by text</a>
       <button class="btn ghost" id="copyBtn" type="button">Copy message</button>
      </div>
      <p class="note" id="copyNote">If the text app doesn't open, copy the message and text it to 954.391.2943 or DM it on Instagram.</p>
-    </div>
-   </div>
-  </div>
- </div>
+    </div></div></div></div>
 </section>
 </main>
-
-<footer class="band">
- <div class="gems" style="margin:-20px auto 20px;max-width:340px"></div>
- <div class="script">Petite Party-Planning</div>
- <p>Servicing Miami-Dade &amp; Broward · <a href="tel:+19543912943">954.391.2943</a> · <a href="https://www.instagram.com/petitepartyplanning/" target="_blank" rel="noopener">@petitepartyplanning</a></p>
-</footer>
-
+<footer><div class="wrap"><div class="big">Petite Party-Planning</div><p><span>Miami-Dade and Broward</span><a href="tel:+19543912943">954.391.2943</a><a href="https://www.instagram.com/petitepartyplanning/" target="_blank" rel="noopener">@petitepartyplanning</a></p></div></footer>
 <div id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer">
  <div id="lbHead"></div>
  <img id="lbImg" alt="">
@@ -358,7 +217,6 @@ footer p{margin:6px 0;font-size:15px}
  <button id="lbP" aria-label="Previous photo">‹</button>
  <button id="lbN" aria-label="Next photo">›</button>
 </div>
-
 <!-- NEW ARRIVALS: newest first. "price" e.g. "$45"; "buy" = the item's online checkout link. With a link the button becomes Buy now. -->
 <script id="photos" type="application/json">{"new-arrivals": [{"title": "Peach Blossom & Nectar Basket", "photos": ["img/new-peach-blossom-basket.jpg"], "desc": "Candle and body care tucked in with peach flowers in a lined basket.", "wide": true, "price": "$125", "buy": ""},
  {"title": "A Thousand Wishes Basket", "photos": ["img/new-thousand-wishes-basket.jpg"], "desc": "Candle and body care with purple flowers, wrapped and ready to give.", "wide": true, "price": "$125", "buy": ""},
@@ -374,41 +232,26 @@ footer p{margin:6px 0;font-size:15px}
 {
 const PH=JSON.parse(document.getElementById('photos').textContent);
 const CATS=[
- {id:'party-favors',title:'Party Favors',script:'Party Favors',blurb:'Custom take-home treats and keepsakes, themed and packaged to match your party.',art:'<rect width="200" height="140" fill="#f8eef3"/><rect x="40" y="58" width="50" height="50" rx="6" fill="#fff"/><path d="M40 72h50M65 58v50" stroke="#ff4f9e" stroke-width="6"/><path d="M65 58q-20-24 0-12 20-12 0 12" stroke="#ff4f9e" stroke-width="5" fill="none"/><rect x="110" y="68" width="44" height="40" rx="6" fill="#ff4f9e"/><path d="M132 68v40" stroke="#d9b25f" stroke-width="5"/><path d="M132 68q-16-18 0-10 16-8 0 10" stroke="#d9b25f" stroke-width="4" fill="none"/><use href="#spark" x="150" y="24" width="24" height="24"/><use href="#spark" x="22" y="26" width="18" height="18"/>'},
- {id:'buffets',title:'Buffet Designs',script:'Buffet Designs',blurb:'Dessert tables and full buffet setups styled from backdrop to the last sparkle.',art:'<rect width="200" height="140" fill="#f8eef3"/><rect x="24" y="92" width="152" height="10" rx="3" fill="#fff"/><path d="M28 102h144l-6 30H34z" fill="#ff4f9e"/><rect x="82" y="62" width="36" height="30" rx="5" fill="#fff"/><rect x="88" y="40" width="24" height="22" rx="5" fill="#ffb3d4"/><rect x="36" y="74" width="30" height="18" rx="4" fill="#d9b25f"/><rect x="134" y="70" width="28" height="22" rx="4" fill="#fff"/><use href="#balloon" x="20" y="6" width="26" height="46" style="color:#ff4f9e"/><use href="#balloon" x="156" y="10" width="24" height="42" style="color:#fff"/><use href="#spark" x="120" y="22" width="18" height="18"/>'},
- {id:'holiday-decor',title:'Holiday Decor',script:'Holiday Decor',blurb:'Glam Christmas trees, rhinestone ornaments and seasonal styling for your home or event.',art:'<rect width="200" height="140" fill="#f8eef3"/><path d="M100 18l34 52h-14l26 40H54l26-40H66z" fill="#2a2228"/><circle cx="86" cy="62" r="5" fill="#d9b25f"/><circle cx="116" cy="82" r="5" fill="#ff4f9e"/><circle cx="92" cy="96" r="5" fill="#fff"/><rect x="92" y="110" width="16" height="14" fill="#a86c33"/><use href="#spark" x="88" y="6" width="24" height="24"/><use href="#spark" x="150" y="40" width="18" height="18"/>'},
- {id:'baskets',title:'Baskets',script:'Gift Baskets',blurb:'Handmade gift baskets for birthdays, holidays and every reason to celebrate.',art:'<rect width="200" height="140" fill="#f8eef3"/><path d="M50 74h100l-10 52H60z" fill="#c98a4b"/><path d="M54 88h92M56 102h88M58 116h84" stroke="#a86c33" stroke-width="3"/><path d="M62 74q38-64 76 0" stroke="#a86c33" stroke-width="7" fill="none"/><circle cx="78" cy="68" r="14" fill="#ff4f9e"/><circle cx="102" cy="62" r="16" fill="#fff"/><rect x="118" y="44" width="14" height="30" rx="4" fill="#d9b25f"/><path d="M100 94q-16-14 0-8 16-6 0 8z" fill="#ff4f9e"/><use href="#spark" x="150" y="22" width="22" height="22"/><use href="#spark" x="28" y="40" width="16" height="16"/>'}
+ {id:'party-favors',title:'Party favors',blurb:'Take-home treats and keepsakes, themed and packaged to match your party.'},
+ {id:'buffets',title:'Buffet designs',blurb:'Dessert tables and full buffets, styled from the backdrop down.'},
+ {id:'baskets',title:'Baskets',blurb:'Handmade gift baskets for birthdays, holidays and clients.'},
+ {id:'holiday-decor',title:'Holiday decor',blurb:'Glam trees, rhinestone ornaments and seasonal styling for your home or event.'}
 ];
-CATS.push(CATS.splice(CATS.findIndex(c=>c.id==='holiday-decor'),1)[0]);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const svgArt=a=>'<svg viewBox="0 0 200 140" aria-hidden="true">'+a+'</svg>';
+document.getElementById('rows').innerHTML=CATS.map(c=>'<a class="row" href="#'+c.id+'"><h3>'+c.title+'</h3><p>'+c.blurb+'</p><div class="th">'+(PH[c.id]||[]).flatMap(a=>a.photos).slice(0,3).map(s=>'<img loading="lazy" src="'+esc(s)+'" alt="">').join('')+'</div></a>').join('');
 
-document.getElementById('doors').innerHTML=CATS.map(c=>{
- const al=PH[c.id]||[];const n=al.reduce((s,a)=>s+a.photos.length,0);
- const cover=n?'<img src="'+esc(al[0].photos[0])+'" alt="" >':svgArt(c.art);
- return '<a class="door" href="#'+c.id+'">'+cover+'<div><h3>'+c.title+'</h3><p>'+c.blurb+'</p><span class="go">'+(n?'See '+n+' photos →':'View gallery →')+'</span></div></a>';
-}).join('');
-
-/* new arrivals: with a checkout link the button is Buy now, otherwise it opens a text to us */
+/* new arrivals: tapping one opens it with its price and one buy button */
 const shop=(PH['new-arrivals']||[]).map((a,i)=>{
- const btn=a.buy?'<a class="btn main" href="'+esc(a.buy)+'">Buy now</a>'
-  :'<a class="btn main" href="sms:+19543912943?&amp;body='+encodeURIComponent('Hi! I would like to buy the '+a.title+' from your website'+(a.price?' for '+a.price+'. Is it available?':'. Is it available, and what is the price?'))+'" aria-label="Text to buy '+esc(a.title)+'">Text to buy</a>';
- return '<div class="item'+(a.wide?' wide':'')+'"><button class="tile" data-cat="new-arrivals" data-i="'+i+'" aria-label="See '+esc(a.title)+' up close"><img loading="lazy" src="'+esc(a.photos[0])+'" alt="'+esc(a.title)+'"></button><div class="info"><h3>'+esc(a.title)+'</h3><p>'+esc(a.desc)+'</p>'+(a.price?'<div class="price">'+esc(a.price)+'</div>':'')+btn+'</div></div>';
-}).join('');
+ return '<div class="item'+(a.wide?' wide':'')+'"><div class="ph"><button class="tile" data-cat="new-arrivals" data-i="'+i+'" aria-label="See '+esc(a.title)+' up close"><img loading="lazy" src="'+esc(a.photos[0])+'" alt="'+esc(a.title)+'"></button>'+(a.price?'<span class="tag">'+esc(a.price)+'</span>':'')+'</div><h3>'+esc(a.title)+'</h3><p>'+esc(a.desc)+'</p></div>';
+}).join('')+'<a class="custom" href="#contact"><h3>Want one made just for you?</h3><span>Tell us your idea</span></a>';
 document.querySelectorAll('.js-shop').forEach(e=>e.innerHTML=shop);
 /* Square store address. While it is empty the "Shop all" button stays hidden. */
 const STORE='';
 if(STORE)document.querySelectorAll('.js-store').forEach(e=>{e.href=STORE;e.hidden=false;});
 
 CATS.forEach(c=>{
- const list=PH[c.id]||[];const total=list.reduce((s,a)=>s+a.photos.length,0);
- const others=CATS.filter(o=>o.id!==c.id).map(o=>'<a class="btn ghost" href="#'+o.id+'">'+o.title+'</a>').join('');
- const body=list.length
-  ?'<div class="grid">'+list.map((a,i)=>'<button class="tile" data-cat="'+c.id+'" data-i="'+i+'" aria-label="Open '+esc(a.title||c.title)+', '+a.photos.length+' photos"><img loading="lazy" src="'+esc(a.photos[0])+'" alt="">'+(a.photos.length>1?'<span class="badge">▣ '+a.photos.length+'</span>':'')+(a.title?'<span class="cap">'+esc(a.title)+'</span>':'')+'</button>').join('')+'</div>'
-  :'<div class="empty">'+svgArt(c.art).replace('<svg','<svg style="width:180px;height:auto;border-radius:18px"')+'<h3>Photos coming soon</h3><p>Our '+c.title.toLowerCase()+' gallery is being updated. In the meantime, see our latest work at <a href="https://www.instagram.com/petitepartyplanning/" target="_blank" rel="noopener">@petitepartyplanning</a>.</p></div>';
- document.getElementById('p-'+c.id).innerHTML=
-  '<div class="band phead"><div class="wrap"><span class="script">'+c.script+'</span><p>'+c.blurb+'</p>'+(total?'<span class="count">'+list.length+' albums · '+total+' photos</span>':'')+'</div></div><div class="gems"></div>'+
-  '<div class="band"><div class="wrap">'+body+'<div class="other"><span style="color:var(--soft)">Explore more:</span>'+others+'<a class="btn main" href="#contact">Book your event</a></div></div></div>';
+ const n=x=>x===1?'1 photo':x+' photos';
+ document.getElementById('p-'+c.id).innerHTML='<div class="phead"><div class="wrap"><h1>'+c.title+'</h1><p>'+c.blurb+'</p></div></div><div class="sec"><div class="wrap"><div class="grid">'+(PH[c.id]||[]).map((a,i)=>'<figure><button class="tile" data-cat="'+c.id+'" data-i="'+i+'" aria-label="Open '+esc(a.title)+', '+n(a.photos.length)+'"><img loading="lazy" src="'+esc(a.photos[0])+'" alt=""></button><figcaption>'+esc(a.title)+'<span>'+n(a.photos.length)+'</span></figcaption></figure>').join('')+'</div><div class="more"><a class="btn main" href="#contact">Plan my event</a>'+CATS.filter(o=>o.id!==c.id).map(o=>'<a class="btn" href="#'+o.id+'">'+o.title+'</a>').join('')+'</div></div></div>';
 });
 
 /* routing */
@@ -431,11 +274,15 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.classList.cont
 /* lightbox */
 const lb=document.getElementById('lb'),lbImg=document.getElementById('lbImg'),lbHead=document.getElementById('lbHead'),lbTh=document.getElementById('lbThumbs');let cur=null,idx=0;
 function show(){const n=cur.photos.length;lbImg.src=cur.photos[idx];lbImg.alt=(cur.title||'Photo')+' '+(idx+1)+' of '+n;
- lbHead.innerHTML=esc(cur.title||'')+'<span>'+(idx+1)+' of '+n+'</span>';
+ lbHead.innerHTML=esc(cur.title||'')+(cur.price?', '+esc(cur.price):'')+'<span>'+(cur.desc?esc(cur.desc):(idx+1)+' of '+n)+'</span>';
  [...lbTh.children].forEach((b,i)=>b.classList.toggle('on',i===idx));
  const on=lbTh.children[idx];if(on)on.scrollIntoView({block:'nearest',inline:'center'});
  document.getElementById('lbP').style.display=document.getElementById('lbN').style.display=n>1?'':'none';}
-document.addEventListener('click',e=>{const t=e.target.closest('.tile');if(!t)return;cur=PH[t.dataset.cat][+t.dataset.i];idx=0;
+document.addEventListener('click',e=>{const it=e.target.closest('.item'),t=e.target.closest('.tile')||(it&&it.querySelector('.tile'));if(!t)return;cur=PH[t.dataset.cat][+t.dataset.i];idx=0;
+ const sale=t.dataset.cat==='new-arrivals',o=document.getElementById('lbOrder');lb.classList.toggle('buy',sale);
+ /* with a checkout link the button is Buy now, otherwise it opens a text to us */
+ o.textContent=!sale?'Order something like this':cur.buy?'Buy now':'Text us to buy';
+ o.href=!sale?'#contact':cur.buy||'sms:+19543912943?&body='+encodeURIComponent('Hi! I would like to buy the '+cur.title+' from your website'+(cur.price?' for '+cur.price:'')+'. Is it available?');
  lbTh.innerHTML=cur.photos.length>1?cur.photos.map((s,i)=>'<button data-k="'+i+'" aria-label="Photo '+(i+1)+'"><img src="'+esc(s)+'" alt=""></button>').join(''):'';
  lb.classList.toggle('single',cur.photos.length<2);show();lb.classList.add('on');document.getElementById('lbX').focus();});
 document.getElementById('lbOrder').addEventListener('click',()=>{const t=cur&&cur.title;close();const fi=document.getElementById('fItem');if(fi&&t)fi.value=t;});

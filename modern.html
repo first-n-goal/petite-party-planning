@@ -54,15 +54,15 @@ header{position:sticky;top:0;z-index:20;background:var(--pink)}
 .hero .tag{clip-path:polygon(22px 0,100% 0,100% 100%,22px 100%,0 50%)}
 /* shop */
 .shop{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px 20px;margin-top:40px}
-.item{display:flex;flex-direction:column}
+.item{display:flex;flex-direction:column;cursor:pointer}
+.item:hover h3{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
 .item.wide{grid-column:span 2}
 .ph{position:relative}
 .tile{display:block;position:relative;width:100%;border:0;padding:0;background:#000;cursor:zoom-in;overflow:hidden;aspect-ratio:1}
 .tile img{width:100%;height:100%;object-fit:cover}
 .item .tile{aspect-ratio:4/5;border-radius:6px}.item.wide .tile{aspect-ratio:3/2}
 .item h3{font-size:21px;line-height:1.1;margin-top:16px}
-.item p{font-size:16px;color:var(--soft);margin:6px 0 16px}
-.item .btn{margin-top:auto;min-height:46px;padding:9px 12px;font-size:16px;align-self:flex-start}
+.item p{font-size:16px;color:var(--soft);margin:6px 0 0}
 .item.wide h3{font-size:clamp(22px,2.4vw,30px)}
 .custom{background:var(--pink);border-radius:6px;padding:22px;display:flex;flex-direction:column;justify-content:space-between;gap:24px;text-decoration:none}
 .custom h3{font-size:clamp(25px,2.6vw,36px);margin:0}
@@ -119,7 +119,7 @@ footer .big{font:800 clamp(36px,8.6vw,124px)/.9 var(--disp);letter-spacing:-.05e
 footer p{margin-top:22px;display:flex;flex-wrap:wrap;gap:6px 28px;align-items:center}footer a{padding-block:8px}
 /* photo viewer */
 #lb{position:fixed;inset:0;z-index:50;background:#000;display:none;align-items:center;justify-content:center;padding:72px 16px 150px}
-#lb.single{padding-bottom:96px}#lb.on{display:flex}
+#lb.single{padding-bottom:100px}#lb.buy{padding-top:132px}#lb.buy #lbHead{font:700 24px/1.15 var(--disp);letter-spacing:-.02em}#lb.buy #lbHead span{font:400 16px/1.4 Figtree,sans-serif;letter-spacing:0;margin-top:6px;opacity:1;max-width:34em}#lb.on{display:flex}
 #lb>img{max-width:100%;max-height:100%}
 #lb :focus-visible{outline-color:var(--pink)}
 #lb button{position:absolute;width:48px;height:48px;border-radius:50%;border:0;background:#fff;color:#000;font-size:24px;cursor:pointer}
@@ -132,7 +132,7 @@ footer p{margin-top:22px;display:flex;flex-wrap:wrap;gap:6px 28px;align-items:ce
 @media(max-width:1000px){.shop{grid-template-columns:repeat(2,minmax(0,1fr))}.row{grid-template-columns:minmax(0,1fr) auto}.row p{display:none}}
 @media(max-width:800px){.hero{grid-template-columns:minmax(0,1fr)}.hero .say{padding:22px var(--gut) 30px}.hero .pic{min-height:0;aspect-ratio:3/2}.hero .tag{bottom:16px;right:14px}
 .steps,.cgrid{grid-template-columns:minmax(0,1fr)}.steps{gap:28px}.steps li{display:grid;grid-template-columns:62px minmax(0,1fr);column-gap:10px}.steps b{grid-row:1/3;font-size:60px}.steps h3{margin-top:4px}}
-@media(max-width:600px){.shop{gap:32px 14px}.item h3{font-size:19px}.item p{font-size:15px}.item .btn{align-self:stretch}.tag{font-size:18px;top:12px;right:10px;padding:10px 12px 10px 30px}.custom{padding:16px}
+@media(max-width:600px){.shop{gap:32px 14px}.item h3{font-size:19px}.item p{font-size:15px}.tag{font-size:18px;top:12px;right:10px;padding:10px 12px 10px 30px}.custom{padding:16px}
 .row .th img{width:62px;height:78px}.row .th img:nth-child(n+3){display:none}.row{gap:14px;padding:14px 0}.two{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:380px){.brand{font-size:21px}.row .th img:nth-child(n+2){display:none}}
 </style>
@@ -151,7 +151,7 @@ footer p{margin-top:22px;display:flex;flex-wrap:wrap;gap:6px 28px;align-items:ce
    <div class="btns"><a class="btn main" href="#new-arrivals">Shop new arrivals</a><a class="btn" href="#contact">Plan my event</a></div></div>
   <a class="pic" href="#new-arrivals"><img src="img/new-peach-blossom-basket.jpg" alt="Peach Blossom and Nectar gift basket with peach roses"><span class="tag">$125</span></a>
  </div>
- <div class="sec"><div class="wrap"><h2>New arrivals</h2><p class="lead">Gift sets that are ready to go. Tap a picture to see it up close.</p>
+ <div class="sec"><div class="wrap"><h2>New arrivals</h2><p class="lead">Gift sets that are ready to go. Tap one to see it up close and buy it.</p>
   <div class="shop js-shop"></div>
   <div class="after"><a class="btn main js-store" href="#new-arrivals" hidden>Shop all and buy online</a><p>Pick up at a public meeting spot in the Miramar area. We'll text you the place and time after you order. Gift sets are put together by Petite Party-Planning. We are not affiliated with Bath &amp; Body Works.</p></div></div></div>
  <div class="sec make"><div class="wrap"><h2>Made for your party</h2><div class="rows" id="rows"></div></div></div>
@@ -161,7 +161,7 @@ footer p{margin-top:22px;display:flex;flex-wrap:wrap;gap:6px 28px;align-items:ce
   <li><b>3</b><h3>You celebrate</h3><p>Everything arrives styled and ready.</p></li></ol></div></div>
  <div class="sec ask"><div class="wrap"><h2>When is your party?</h2><div class="btns"><a class="btn main" href="#contact">Plan my event</a><a class="btn" href="tel:+19543912943">Call 954.391.2943</a></div></div></div>
 </section>
-<section class="page" id="p-new-arrivals"><div class="phead"><div class="wrap"><h1>New arrivals</h1><p>Gift sets that are ready to go. Tap a picture to see it up close.</p></div></div><div class="sec"><div class="wrap"><div class="shop js-shop"></div>
+<section class="page" id="p-new-arrivals"><div class="phead"><div class="wrap"><h1>New arrivals</h1><p>Gift sets that are ready to go. Tap one to see it up close and buy it.</p></div></div><div class="sec"><div class="wrap"><div class="shop js-shop"></div>
   <div class="after"><a class="btn main js-store" href="#new-arrivals" hidden>Shop all and buy online</a><p>Pick up at a public meeting spot in the Miramar area. We'll text you the place and time after you order. Gift sets are put together by Petite Party-Planning. We are not affiliated with Bath &amp; Body Works.</p></div></div></div></section>
 <section class="page" id="p-party-favors"></section><section class="page" id="p-buffets"></section><section class="page" id="p-baskets"></section><section class="page" id="p-holiday-decor"></section>
 <section class="page" id="p-contact"><div class="phead"><div class="wrap"><h1>Plan my event</h1><p>Tell us about your celebration and what you need. We serve Miami-Dade and Broward.</p></div></div>
@@ -241,11 +241,9 @@ const CATS=[
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 document.getElementById('rows').innerHTML=CATS.map(c=>'<a class="row" href="#'+c.id+'"><h3>'+c.title+'</h3><p>'+c.blurb+'</p><div class="th">'+(PH[c.id]||[]).flatMap(a=>a.photos).slice(0,3).map(s=>'<img loading="lazy" src="'+esc(s)+'" alt="">').join('')+'</div></a>').join('');
 
-/* new arrivals: with a checkout link the button is Buy now, otherwise it opens a text to us */
+/* new arrivals: tapping one opens it with its price and one buy button */
 const shop=(PH['new-arrivals']||[]).map((a,i)=>{
- const btn=a.buy?'<a class="btn" href="'+esc(a.buy)+'">Buy now</a>'
-  :'<a class="btn" href="sms:+19543912943?&amp;body='+encodeURIComponent('Hi! I would like to buy the '+a.title+' from your website'+(a.price?' for '+a.price+'. Is it available?':'. Is it available, and what is the price?'))+'" aria-label="Text to buy '+esc(a.title)+'">Text to buy</a>';
- return '<div class="item'+(a.wide?' wide':'')+'"><div class="ph"><button class="tile" data-cat="new-arrivals" data-i="'+i+'" aria-label="See '+esc(a.title)+' up close"><img loading="lazy" src="'+esc(a.photos[0])+'" alt="'+esc(a.title)+'"></button>'+(a.price?'<span class="tag">'+esc(a.price)+'</span>':'')+'</div><h3>'+esc(a.title)+'</h3><p>'+esc(a.desc)+'</p>'+btn+'</div>';
+ return '<div class="item'+(a.wide?' wide':'')+'"><div class="ph"><button class="tile" data-cat="new-arrivals" data-i="'+i+'" aria-label="See '+esc(a.title)+' up close"><img loading="lazy" src="'+esc(a.photos[0])+'" alt="'+esc(a.title)+'"></button>'+(a.price?'<span class="tag">'+esc(a.price)+'</span>':'')+'</div><h3>'+esc(a.title)+'</h3><p>'+esc(a.desc)+'</p></div>';
 }).join('')+'<a class="custom" href="#contact"><h3>Want one made just for you?</h3><span>Tell us your idea</span></a>';
 document.querySelectorAll('.js-shop').forEach(e=>e.innerHTML=shop);
 /* Square store address. While it is empty the "Shop all" button stays hidden. */
@@ -277,11 +275,15 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.classList.cont
 /* lightbox */
 const lb=document.getElementById('lb'),lbImg=document.getElementById('lbImg'),lbHead=document.getElementById('lbHead'),lbTh=document.getElementById('lbThumbs');let cur=null,idx=0;
 function show(){const n=cur.photos.length;lbImg.src=cur.photos[idx];lbImg.alt=(cur.title||'Photo')+' '+(idx+1)+' of '+n;
- lbHead.innerHTML=esc(cur.title||'')+'<span>'+(idx+1)+' of '+n+'</span>';
+ lbHead.innerHTML=esc(cur.title||'')+(cur.price?', '+esc(cur.price):'')+'<span>'+(cur.desc?esc(cur.desc):(idx+1)+' of '+n)+'</span>';
  [...lbTh.children].forEach((b,i)=>b.classList.toggle('on',i===idx));
  const on=lbTh.children[idx];if(on)on.scrollIntoView({block:'nearest',inline:'center'});
  document.getElementById('lbP').style.display=document.getElementById('lbN').style.display=n>1?'':'none';}
-document.addEventListener('click',e=>{const t=e.target.closest('.tile');if(!t)return;cur=PH[t.dataset.cat][+t.dataset.i];idx=0;
+document.addEventListener('click',e=>{const it=e.target.closest('.item'),t=e.target.closest('.tile')||(it&&it.querySelector('.tile'));if(!t)return;cur=PH[t.dataset.cat][+t.dataset.i];idx=0;
+ const sale=t.dataset.cat==='new-arrivals',o=document.getElementById('lbOrder');lb.classList.toggle('buy',sale);
+ /* with a checkout link the button is Buy now, otherwise it opens a text to us */
+ o.textContent=!sale?'Order something like this':cur.buy?'Buy now':'Text us to buy';
+ o.href=!sale?'#contact':cur.buy||'sms:+19543912943?&body='+encodeURIComponent('Hi! I would like to buy the '+cur.title+' from your website'+(cur.price?' for '+cur.price:'')+'. Is it available?');
  lbTh.innerHTML=cur.photos.length>1?cur.photos.map((s,i)=>'<button data-k="'+i+'" aria-label="Photo '+(i+1)+'"><img src="'+esc(s)+'" alt=""></button>').join(''):'';
  lb.classList.toggle('single',cur.photos.length<2);show();lb.classList.add('on');document.getElementById('lbX').focus();});
 document.getElementById('lbOrder').addEventListener('click',()=>{const t=cur&&cur.title;close();const fi=document.getElementById('fItem');if(fi&&t)fi.value=t;});

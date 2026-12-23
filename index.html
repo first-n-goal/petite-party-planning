@@ -241,6 +241,7 @@ footer p{margin-top:22px;display:flex;flex-wrap:wrap;gap:6px 28px;align-items:ce
  {"title": "Gingham Gorgeous Gift Set", "photos": ["img/new-gingham-gorgeous.jpg"], "desc": "Body cream, fragrance mist and hand sanitizer spray.", "wide": false, "price": "$20", "buy": ""},
  {"title": "Blue Ribbon Gift Box", "photos": ["img/new-blue-gift-box.jpg"], "desc": "Fragrance mist, body cream and hand gel, finished with blue ribbon.", "wide": false, "price": "$20", "buy": ""}],
 "party-favors": [{"title": "Mickey Mouse Clubhouse Birthday Favors", "photos": ["img/favors-mickey-1.jpg", "img/favors-mickey-2.jpg", "img/favors-mickey-3.jpg"]}, {"title": "Pink Satin Ribbon Favor Boxes", "photos": ["img/favors-pink-box.jpg"]}], "buffets": [{"title": "Pink & Sage Celebration Setup", "photos": ["img/buffet-pink-sage-1.jpg", "img/buffet-pink-sage-2.jpg", "img/favors-pink-box.jpg"]}], "baskets": [{"title": "Sweetest Song Spa Basket", "photos": ["img/basket-sweetest-song.jpg"]}, {"title": "Mother's Day Gift Basket", "photos": ["img/basket-mothers-day.jpg"]}, {"title": "Teddy Bear & Chocolates Gift", "photos": ["img/basket-teddy.jpg"]}, {"title": "Holiday Gift Baskets", "photos": ["img/basket-holiday-1.jpg", "img/basket-holiday-2.jpg"]}, {"title": "Corporate & Spirits Baskets", "photos": ["img/basket-corporate-1.jpg", "img/basket-corporate-2.jpg", "img/basket-corporate-3.jpg", "img/basket-corporate-4.jpg"]}], "holiday-decor": [{"title": "Black & Silver Bling Christmas", "photos": ["img/holiday-ornament.jpg", "img/holiday-trees.jpg"]}]}</script>
+<script src="live.js"></script>
 <script>
 {
 const PH=JSON.parse(document.getElementById('photos').textContent);
@@ -251,7 +252,8 @@ const CATS=[
  {id:'holiday-decor',title:'Holiday decor',blurb:'Glam trees, rhinestone ornaments and seasonal styling for your home or event.'}
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-document.getElementById('rows').innerHTML=CATS.map(c=>'<a class="row" href="#'+c.id+'"><h3>'+c.title+'</h3><p>'+c.blurb+'</p><div class="th">'+(PH[c.id]||[]).flatMap(a=>a.photos).slice(0,3).map(s=>'<img loading="lazy" src="'+esc(s)+'" alt="">').join('')+'</div></a>').join('');
+const cover=a=>a.cover||a.photos[0];
+const drawRows=()=>document.getElementById('rows').innerHTML=CATS.map(c=>'<a class="row" href="#'+c.id+'"><h3>'+c.title+'</h3><p>'+c.blurb+'</p><div class="th">'+(PH[c.id]||[]).flatMap(a=>a.cover?[a.cover]:a.photos.filter(p=>!p.startsWith('pic:'))).slice(0,3).map(s=>'<img loading="lazy" src="'+esc(s)+'" alt="">').join('')+'</div></a>').join('');
 
 /* new arrivals: tapping one opens it with its price and one buy button */
 const shop=(PH['new-arrivals']||[]).map((a,i)=>{
@@ -262,10 +264,29 @@ document.querySelectorAll('.js-shop').forEach(e=>e.innerHTML=shop);
 const STORE='';
 if(STORE)document.querySelectorAll('.js-store').forEach(e=>{e.href=STORE;e.hidden=false;});
 
-CATS.forEach(c=>{
+drawRows();
+const drawCats=()=>CATS.forEach(c=>{
  const n=x=>x===1?'1 photo':x+' photos';
- document.getElementById('p-'+c.id).innerHTML='<div class="phead"><div class="wrap"><h1>'+c.title+'</h1><p>'+c.blurb+'</p></div></div><div class="sec"><div class="wrap"><div class="grid">'+(PH[c.id]||[]).map((a,i)=>'<figure><button class="tile" data-cat="'+c.id+'" data-i="'+i+'" aria-label="Open '+esc(a.title)+', '+n(a.photos.length)+'"><img loading="lazy" src="'+esc(a.photos[0])+'" alt=""></button><figcaption>'+esc(a.title)+'<span>'+n(a.photos.length)+'</span></figcaption></figure>').join('')+'</div><div class="more"><a class="btn main" href="#contact">Plan my event</a>'+CATS.filter(o=>o.id!==c.id).map(o=>'<a class="btn" href="#'+o.id+'">'+o.title+'</a>').join('')+'</div></div></div>';
+ document.getElementById('p-'+c.id).innerHTML='<div class="phead"><div class="wrap"><h1>'+c.title+'</h1><p>'+c.blurb+'</p></div></div><div class="sec"><div class="wrap"><div class="grid">'+(PH[c.id]||[]).map((a,i)=>'<figure><button class="tile" data-cat="'+c.id+'" data-i="'+i+'" aria-label="Open '+esc(a.title)+', '+n(a.photos.length)+'"><img loading="lazy" src="'+esc(cover(a))+'" alt=""></button><figcaption>'+esc(a.title)+'<span>'+n(a.photos.length)+'</span></figcaption></figure>').join('')+'</div><div class="more"><a class="btn main" href="#contact">Plan my event</a>'+CATS.filter(o=>o.id!==c.id).map(o=>'<a class="btn" href="#'+o.id+'">'+o.title+'</a>').join('')+'</div></div></div>';
 });
+
+drawCats();
+
+/* photos the team adds at /admin. If they can't be reached, the photos above simply stay. */
+const LIVE=window.PPP_LIVE,okPic=s=>/^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(s||''),docs=LIVE&&(LIVE.emu?'http://127.0.0.1:8080':'https://firestore.googleapis.com')+'/v1/projects/'+LIVE.projectId+'/databases/(default)/documents/';
+const full={};
+const getPic=r=>full[r]||(full[r]=fetch(docs+'pics/'+encodeURIComponent(r.slice(4))+'?key='+LIVE.apiKey).then(x=>x.ok?x.json():Promise.reject()).then(j=>{const d=j.fields.d.stringValue;if(!okPic(d))throw 0;return d}).catch(()=>{delete full[r];return''}));
+if(LIVE)(async()=>{
+ let list=[],tok='';
+ do{const r=await fetch(docs+'albums?pageSize=100&key='+LIVE.apiKey+(tok?'&pageToken='+encodeURIComponent(tok):''));if(!r.ok)return;const j=await r.json();list=list.concat(j.documents||[]);tok=j.nextPageToken}while(tok);
+ if(!list.length)return;
+ const slug=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''),saved=new Map(list.map(d=>[d.name.split('/').pop(),d.fields]));
+ CATS.forEach(c=>{const out=(PH[c.id]||[]).map((a,i)=>({a,o:-1-i,id:c.id+'--'+slug(a.title)})).filter(x=>!saved.has(x.id));
+  saved.forEach(f=>{if(f.section.stringValue!==c.id||f.hidden.booleanValue)return;const ph=(f.photos.arrayValue.values||[]).map(v=>v.stringValue).filter(p=>/^(pic:[a-z0-9]+|img\/[\w.-]+)$/.test(p)),cv=f.cover.stringValue;
+   if(ph.length)out.push({a:{title:f.title.stringValue,photos:ph,cover:okPic(cv)?cv:''},o:+(f.order.integerValue||f.order.doubleValue||0)})});
+  PH[c.id]=out.sort((x,y)=>y.o-x.o).map(x=>x.a)});
+ drawRows();drawCats();
+})().catch(()=>{});
 
 /* routing */
 const pages=['home','new-arrivals','party-favors','buffets','baskets','holiday-decor','contact'];
@@ -286,7 +307,8 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.classList.cont
 
 /* lightbox */
 const lb=document.getElementById('lb'),lbImg=document.getElementById('lbImg'),lbHead=document.getElementById('lbHead'),lbTh=document.getElementById('lbThumbs');let cur=null,idx=0;
-function show(){const n=cur.photos.length;lbImg.src=cur.photos[idx];lbImg.alt=(cur.title||'Photo')+' '+(idx+1)+' of '+n;
+const BLANK='data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==';
+function show(){const n=cur.photos.length;const ref=cur.photos[idx],me=cur;if(ref.startsWith('pic:')){lbImg.src=idx===0&&cur.cover||BLANK;getPic(ref).then(d=>{if(d&&cur===me&&cur.photos[idx]===ref)lbImg.src=d})}else lbImg.src=ref;lbImg.alt=(cur.title||'Photo')+' '+(idx+1)+' of '+n;
  lbHead.innerHTML=esc(cur.title||'')+(cur.price?', '+esc(cur.price):'')+'<span>'+(cur.desc?esc(cur.desc):(idx+1)+' of '+n)+'</span>';
  [...lbTh.children].forEach((b,i)=>b.classList.toggle('on',i===idx));
  const on=lbTh.children[idx];if(on)on.scrollIntoView({block:'nearest',inline:'center'});
@@ -296,7 +318,8 @@ document.addEventListener('click',e=>{const it=e.target.closest('.item'),t=e.tar
  /* with a checkout link the button is Buy now, otherwise it opens a text to us */
  o.textContent=!sale?'Order something like this':cur.buy?'Buy now':'Text us to buy';
  o.href=!sale?'#contact':cur.buy||'sms:+19543912943?&body='+encodeURIComponent('Hi! I would like to buy the '+cur.title+' from your website'+(cur.price?' for '+cur.price:'')+'. Is it available?');
- lbTh.innerHTML=cur.photos.length>1?cur.photos.map((s,i)=>'<button data-k="'+i+'" aria-label="Photo '+(i+1)+'"><img src="'+esc(s)+'" alt=""></button>').join(''):'';
+ lbTh.innerHTML=cur.photos.length>1?cur.photos.map((s,i)=>'<button data-k="'+i+'" aria-label="Photo '+(i+1)+'"><img src="'+esc(s.startsWith('pic:')?BLANK:s)+'" alt=""></button>').join(''):'';
+ if(cur.photos.length>1)cur.photos.forEach((s,i)=>{if(s.startsWith('pic:')){const im=lbTh.children[i].firstChild;getPic(s).then(d=>{if(d)im.src=d})}});
  lb.classList.toggle('single',cur.photos.length<2);show();lb.classList.add('on');document.getElementById('lbX').focus();});
 document.getElementById('lbOrder').addEventListener('click',()=>{const t=cur&&cur.title;close();const fi=document.getElementById('fItem');if(fi&&t)fi.value=t;});
 lbTh.addEventListener('click',e=>{const b=e.target.closest('button');if(b){idx=+b.dataset.k;show();}});

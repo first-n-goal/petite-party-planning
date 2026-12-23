@@ -38,6 +38,14 @@ header{position:sticky;top:0;z-index:20;background:var(--bg);color:var(--ink);bo
 .links a{text-decoration:none;padding:10px 14px;border-radius:999px;font-weight:500;font-size:15px;min-height:44px;display:inline-flex;align-items:center;white-space:nowrap}
 .links a:hover,.links a[aria-current=page]{color:var(--hot);box-shadow:inset 0 -2px 0 var(--gold);border-radius:0}
 .links a.cta{background:linear-gradient(135deg,#ff4f9e,#d1046b);color:#fff;border-radius:999px;box-shadow:none}
+.burger{display:none;width:48px;height:48px;border:0;border-radius:14px;background:none;color:var(--hot);cursor:pointer;place-items:center;padding:0}
+.burger svg{width:28px;height:28px}
+.burger:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media(max-width:1080px){.nav{flex-wrap:nowrap;position:relative}.burger{display:grid;flex:none}
+.links{display:none;position:absolute;top:100%;left:0;right:0;z-index:5;flex-direction:column;flex-wrap:nowrap;gap:0;background:var(--bg);padding:8px max(5vw,16px) 18px;box-shadow:0 16px 30px #00000029;border-top:1px solid var(--line);max-height:calc(100vh - 80px);overflow-y:auto}
+.links.open{display:flex}
+.links a{font-size:18px;min-height:52px;padding:10px 8px;border-bottom:1px solid var(--line);border-radius:0}
+.links a.cta{justify-content:center;margin-top:14px;border-bottom:0}}
 /* hero */
 .hero{background:radial-gradient(90% 80% at 85% 15%,var(--blush),transparent 65%),var(--bg);position:relative;overflow:hidden}
 .hgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,56px);align-items:center}
@@ -152,7 +160,7 @@ footer{background:#1c171c;color:#e8dde3;text-align:center}
 footer .script{font-size:38px;color:#fff}
 footer p{margin:6px 0;font-size:15px}
 @media(max-width:860px){.hgrid,.cgrid{grid-template-columns:minmax(0,1fr)}.doors{grid-template-columns:minmax(0,1fr)}.door{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;align-items:center}.door h3{margin-top:0}}
-@media(max-width:600px){.nav{gap:4px;padding-block:6px}.brand svg{width:38px;height:38px}.brand b{font-size:24px}.links{flex-wrap:nowrap;overflow-x:auto;width:100%;scrollbar-width:none;margin:0 -4px}.links::-webkit-scrollbar{display:none}.links a{padding:8px 12px;font-size:14px;min-height:40px;flex:none}.two{grid-template-columns:minmax(0,1fr)}.door{grid-template-columns:90px minmax(0,1fr);padding:14px}.door h3{font-size:22px}}
+@media(max-width:600px){.nav{gap:4px;padding-block:6px}.brand svg{width:38px;height:38px}.brand b{font-size:24px}.two{grid-template-columns:minmax(0,1fr)}.door{grid-template-columns:90px minmax(0,1fr);padding:14px}.door h3{font-size:22px}}
 </style>
 </head>
 <body>
@@ -172,7 +180,8 @@ footer p{margin:6px 0;font-size:15px}
    <svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="27" fill="#fff"/><circle cx="30" cy="30" r="27" fill="none" stroke="url(#gold)" stroke-width="3"/><g fill="#ff4f9e"><circle cx="30" cy="6" r="4"/><circle cx="51" cy="18" r="3.5"/><circle cx="51" cy="42" r="3.5"/><circle cx="30" cy="54" r="4"/><circle cx="9" cy="42" r="3.5"/><circle cx="9" cy="18" r="3.5"/></g><text x="30" y="38" text-anchor="middle" font-family="Pinyon Script,cursive" font-size="24" fill="#d1046b">Pp</text></svg>
    <b>Petite Party-Planning</b>
   </a>
-  <div class="links">
+  <button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+  <div class="links" id="menu">
    <a href="#new-arrivals">New Arrivals</a>
    <a href="#party-favors">Party Favors</a>
    <a href="#buffets">Buffet Designs</a>
@@ -411,6 +420,13 @@ function route(){
  window.scrollTo(0,0);
 }
 window.addEventListener('hashchange',route);route();
+
+/* menu button on phones and tablets */
+const burger=document.getElementById('burger'),menu=document.getElementById('menu');
+const setMenu=o=>{menu.classList.toggle('open',o);burger.setAttribute('aria-expanded',o);};
+burger.addEventListener('click',()=>setMenu(!menu.classList.contains('open')));
+document.addEventListener('click',e=>{if(e.target.closest('#menu a')||!e.target.closest('.nav'))setMenu(false);});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.classList.contains('open')){setMenu(false);burger.focus();}});
 
 /* lightbox */
 const lb=document.getElementById('lb'),lbImg=document.getElementById('lbImg'),lbHead=document.getElementById('lbHead'),lbTh=document.getElementById('lbThumbs');let cur=null,idx=0;

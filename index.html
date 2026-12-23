@@ -50,11 +50,12 @@ header{position:sticky;top:0;z-index:20;background:var(--pink)}
 @media(min-width:1081px){.links{width:100%}.links a:nth-child(1){margin-left:-12px}.links a:nth-child(3){margin-right:auto}}
 /* hero */
 .hero{background:var(--pink);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:stretch}
-.hero .say{padding:clamp(28px,6vw,96px) clamp(24px,4vw,64px) clamp(36px,6vw,96px) max(var(--gut),calc((100vw - 1320px)/2 + var(--gut)));align-self:center}
+.hero .say{padding:clamp(28px,6vw,96px) clamp(24px,4vw,64px) clamp(36px,6vw,96px) clamp(24px,4vw,64px);align-self:center;text-align:center}
+.hero .btns{justify-content:center}
 .hero h1{font-size:clamp(46px,6vw,92px);font-weight:800;line-height:.94;letter-spacing:-.04em}
 /* headline in script, like the P in the logo */
 .hero .say h1{font:400 clamp(38px,min(12.4vw,54px),54px)/1.08 Script,cursive;letter-spacing:0;color:#000;padding-top:.1em}
-@media(min-width:801px){.hero .say h1{font-size:clamp(46px,5.1vw,84px)}}
+@media(min-width:801px){.hero .say h1{font-size:clamp(44px,5.4vw,112px)}}
 .hero h1 span{display:block;white-space:nowrap}.hero h1 span+span{margin-top:.06em}
 .hero p{font-size:19px;margin-top:22px;max-width:30em}
 .hero .pic{position:relative;display:block;min-height:clamp(420px,52vw,680px)}

@@ -14,7 +14,7 @@
 :root{color-scheme:light;--pink:#ff9fcf;--cherry:#d1005c;--blush:#fff0f7;--ink:#000;--soft:#5a4a53;--line:#ecd9e3;--white:#fff;--gut:clamp(18px,5vw,64px);--disp:Bricolage,system-ui,sans-serif}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
-html{scroll-padding-top:108px;-webkit-text-size-adjust:100%}
+html{scroll-padding-top:126px;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--white);color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
 a{color:inherit}img{display:block}
 h1,h2,h3{font-family:var(--disp);font-weight:700;line-height:1;letter-spacing:-.025em;text-wrap:balance;margin:0}
@@ -32,7 +32,7 @@ p{margin:0}
 header{position:sticky;top:0;z-index:20;background:var(--pink)}
 .nav{display:flex;align-items:center;gap:20px;position:relative;max-width:1320px;margin:0 auto;padding:8px var(--gut);min-height:100px}
 .brand{display:flex;align-items:center;gap:12px;font:800 22px/1 var(--disp);letter-spacing:-.03em;text-decoration:none;margin-right:auto;white-space:nowrap}
-.brand img{width:96px;height:96px}
+.brand img{width:108px;height:108px}
 .links{display:flex;gap:2px;align-items:center}
 .links a{text-decoration:none;padding:12px;font-weight:500;font-size:16px;white-space:nowrap}
 .links a:hover,.links a[aria-current=page]{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:7px}
@@ -46,7 +46,7 @@ header{position:sticky;top:0;z-index:20;background:var(--pink)}
 .links a.cta{font:600 18px Figtree,sans-serif;letter-spacing:0;text-align:center;margin:14px 0 0;padding:16px}}
 /* logo centered; on wide screens the menu splits to either side of it */
 .brand{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);margin:0}
-.nav{min-height:112px}.burger{margin-left:auto}
+.nav{min-height:122px}.burger{margin-left:auto}
 @media(min-width:1081px){.links{width:100%}.links a:nth-child(1){margin-left:-12px}.links a:nth-child(3){margin-right:auto}}
 /* hero */
 .hero{background:var(--pink);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:stretch}
@@ -54,15 +54,13 @@ header{position:sticky;top:0;z-index:20;background:var(--pink)}
 .hero .btns{justify-content:center}
 .hero h1{font-size:clamp(46px,6vw,92px);font-weight:800;line-height:.94;letter-spacing:-.04em}
 /* headline in script, like the P in the logo */
-.hero .say h1{font:400 clamp(34px,11.6vw,54px)/1.12 Script,cursive;letter-spacing:0;color:#000;padding-top:.1em}
+.hero .say h1{font:400 clamp(36px,12.4vw,72px)/1.12 Script,cursive;letter-spacing:0;color:#000;padding-top:.1em}
 .hero h1 span{display:block;white-space:nowrap}.hero h1 span+span{margin-top:.06em}
 .hero p{font-size:19px;margin-top:22px;max-width:30em}
 .hero .pic{position:relative;display:block;min-height:clamp(420px,52vw,680px)}
 .hero .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 /* gift tag: the one ornament */
 .tag{position:absolute;top:18px;right:16px;z-index:1;background:#fff;color:#000;font:700 21px/1 var(--disp);padding:12px 16px 12px 34px;transform:rotate(-5deg);clip-path:polygon(16px 0,100% 0,100% 100%,16px 100%,0 50%);-webkit-mask:radial-gradient(circle at 20px 50%,transparent 4.5px,#000 5px);mask:radial-gradient(circle at 20px 50%,transparent 4.5px,#000 5px)}
-.hero .tag{font-size:clamp(28px,3.4vw,46px);top:auto;bottom:28px;right:24px;padding:16px 24px 16px 46px}
-.hero .tag{clip-path:polygon(22px 0,100% 0,100% 100%,22px 100%,0 50%)}
 /* shop */
 .shop{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px 20px;margin-top:40px}
 .item{display:flex;flex-direction:column;cursor:pointer}
@@ -140,11 +138,11 @@ footer p{margin-top:22px;display:flex;flex-wrap:wrap;gap:6px 28px;align-items:ce
 #lbThumbs button{position:static;flex:none;width:54px;height:54px;border-radius:4px;padding:0;overflow:hidden;opacity:.55}#lbThumbs button.on{opacity:1;outline:3px solid var(--pink)}
 #lbThumbs img{width:100%;height:100%;object-fit:cover}
 #lbOrder{position:absolute;bottom:82px;left:50%;transform:translateX(-50%);background:var(--pink);border-color:var(--pink);color:#000;white-space:nowrap}#lb.single #lbOrder{bottom:24px}
-@media(min-width:801px){.hero{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(20px,3vw,44px);align-items:center;padding:clamp(16px,2vw,28px) max(var(--gut),calc((100vw - 1320px)/2 + var(--gut))) clamp(40px,5vw,68px)}
-.hero .say{padding:0}.hero .say h1{font-size:clamp(37px,4.7vw,64px)}
-.hero .pic{min-height:0;aspect-ratio:3/2;border-radius:6px;overflow:hidden}.hero .tag{font-size:clamp(26px,2.8vw,38px)}}
+@media(min-width:801px){.hero{grid-template-columns:minmax(0,1fr) minmax(0,1.34fr);gap:clamp(16px,1.8vw,32px);align-items:center;padding:clamp(16px,2vw,28px) max(clamp(16px,1.8vw,28px),calc((100vw - 1470px)/2)) clamp(36px,4vw,60px)}
+.hero .say{padding:0}.hero .say h1{font-size:clamp(40px,5.3vw,80px)}
+.hero .pic{min-height:0;aspect-ratio:3/2;border-radius:6px;overflow:hidden}}
 @media(max-width:1000px){.shop{grid-template-columns:repeat(2,minmax(0,1fr))}.row{grid-template-columns:minmax(0,1fr) auto}.row p{display:none}}
-@media(max-width:800px){.brand img{width:84px;height:84px}.nav{min-height:96px;padding-block:6px}.hero{grid-template-columns:minmax(0,1fr)}.hero .say{padding:22px var(--gut) 30px}.hero .pic{min-height:0;aspect-ratio:3/2}.hero .tag{bottom:16px;right:14px}
+@media(max-width:800px){.brand img{width:98px;height:98px}.nav{min-height:108px;padding-block:6px}.hero{grid-template-columns:minmax(0,1fr)}.hero .say{padding:22px var(--gut) 30px}.hero .pic{min-height:0;aspect-ratio:4/3}
 .steps,.cgrid{grid-template-columns:minmax(0,1fr)}.steps{gap:28px}.steps li{display:grid;grid-template-columns:62px minmax(0,1fr);column-gap:10px}.steps b{grid-row:1/3;font-size:60px}.steps h3{margin-top:4px}}
 @media(max-width:600px){.shop{gap:32px 14px}.item h3{font-size:19px}.item p{font-size:15px}.tag{font-size:18px;top:12px;right:10px;padding:10px 12px 10px 30px}.custom{padding:16px}
 .row .th img{width:62px;height:78px}.row .th img:nth-child(n+3){display:none}.row{gap:14px;padding:14px 0}.two{grid-template-columns:minmax(0,1fr)}}
@@ -153,7 +151,7 @@ footer p{margin-top:22px;display:flex;flex-wrap:wrap;gap:6px 28px;align-items:ce
 </head>
 <body>
 <header><nav class="nav" aria-label="Main">
- <a class="brand" href="#home" aria-label="Petite Party Planning home"><img src="img/logo.png" width="96" height="96" alt=""></a>
+ <a class="brand" href="#home" aria-label="Petite Party Planning home"><img src="img/logo.webp" width="108" height="108" alt=""></a>
  <button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
  <div class="links" id="menu"><a href="#new-arrivals">New arrivals</a><a href="#party-favors">Party favors</a><a href="#buffets">Buffet designs</a><a href="#baskets">Baskets</a><a href="#holiday-decor">Holiday decor</a><a href="#contact" class="cta">Plan my event</a></div>
 </nav></header>
@@ -163,7 +161,7 @@ footer p{margin-top:22px;display:flex;flex-wrap:wrap;gap:6px 28px;align-items:ce
   <div class="say"><h1><span>Wrapped in Elegance,</span> <span>Gracefully Given.</span></h1>
    
    <div class="btns"><a class="btn main" href="#new-arrivals">Shop new arrivals</a><a class="btn" href="#contact">Plan my event</a></div></div>
-  <a class="pic" href="#new-arrivals"><img src="img/new-peach-blossom-basket.jpg" alt="Peach Blossom and Nectar gift basket with peach roses"><span class="tag">$125</span></a>
+  <a class="pic" href="#new-arrivals"><img src="img/new-peach-blossom-basket.jpg" alt="Peach Blossom and Nectar gift basket with peach roses"></a>
  </div>
  <div class="sec"><div class="wrap"><h2>New arrivals</h2><p class="lead">Gift sets that are ready to go. Tap one to see it up close and buy it.</p>
   <div class="shop js-shop"></div>
@@ -222,7 +220,7 @@ footer p{margin-top:22px;display:flex;flex-wrap:wrap;gap:6px 28px;align-items:ce
     </div></div></div></div>
 </section>
 </main>
-<footer><div class="wrap"><a class="flogo" href="#home"><img src="img/logo.png" width="132" height="132" loading="lazy" alt="Petite Party Planning"></a><p><span>Miami-Dade and Broward</span><a href="tel:+19543912943">954.391.2943</a><a href="https://www.instagram.com/petitepartyplanning/" target="_blank" rel="noopener">@petitepartyplanning</a></p></div></footer>
+<footer><div class="wrap"><a class="flogo" href="#home"><img src="img/logo.webp" width="190" height="190" loading="lazy" alt="Petite Party Planning"></a><p><span>Miami-Dade and Broward</span><a href="tel:+19543912943">954.391.2943</a><a href="https://www.instagram.com/petitepartyplanning/" target="_blank" rel="noopener">@petitepartyplanning</a></p></div></footer>
 <div id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer">
  <div id="lbHead"></div>
  <img id="lbImg" alt="">

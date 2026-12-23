@@ -153,7 +153,7 @@ footer p{margin-top:22px;display:flex;flex-wrap:wrap;gap:6px 28px;align-items:ce
 <header><nav class="nav" aria-label="Main">
  <a class="brand" href="#home" aria-label="Petite Party Planning home"><img src="img/logo-wide.webp" width="1200" height="234" alt=""></a>
  <button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
- <div class="links" id="menu"><a href="#new-arrivals">New Arrivals</a><a href="#party-favors">Party Favors</a><a href="#buffets">Buffet Designs</a><a href="#baskets">Baskets</a><a href="#holiday-decor">Holiday Decor</a><a href="#contact" class="cta">Plan My Event</a></div>
+ <div class="links" id="menu"><a href="#new-arrivals">New Arrivals</a><a href="#party-favors">Party Favors</a><a href="#buffets">Buffet Designs</a><a href="#baskets">Gift Baskets</a><a href="#holiday-decor">Holiday Decor</a><a href="#contact" class="cta">Plan My Event</a></div>
 </nav></header>
 <main>
 <section class="page" id="p-home">
@@ -247,7 +247,7 @@ const PH=JSON.parse(document.getElementById('photos').textContent);
 const CATS=[
  {id:'party-favors',title:'Party Favors',blurb:'Take-home treats and keepsakes, themed and packaged to match your party.'},
  {id:'buffets',title:'Buffet Designs',blurb:'Dessert tables and full buffets, styled from the backdrop down.'},
- {id:'baskets',title:'Baskets',blurb:'Handmade gift baskets for birthdays, holidays and clients.'},
+ {id:'baskets',title:'Gift Baskets',blurb:'Handmade gift baskets for birthdays, holidays and clients.'},
  {id:'holiday-decor',title:'Holiday Decor',blurb:'Glam trees, rhinestone ornaments and seasonal styling for your home or event.'}
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));

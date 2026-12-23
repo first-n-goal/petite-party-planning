@@ -10,7 +10,6 @@
 <style>
 @font-face{font-family:Bricolage;src:url(fonts/bricolage.woff2) format("woff2");font-weight:200 800;font-display:swap}
 @font-face{font-family:Script;src:url(fonts/script.woff2) format("woff2");font-display:swap}
-@font-face{font-family:Garamond;src:url(fonts/garamond.woff2) format("woff2");font-weight:500;font-display:swap}
 @font-face{font-family:Figtree;src:url(fonts/figtree.woff2) format("woff2");font-weight:300 900;font-display:swap}
 :root{color-scheme:light;--pink:#ff9fcf;--cherry:#d1005c;--blush:#fff0f7;--ink:#000;--soft:#5a4a53;--line:#ecd9e3;--white:#fff;--gut:max(5vw,18px);--disp:Bricolage,system-ui,sans-serif}
 *{box-sizing:border-box;min-width:0}
@@ -49,9 +48,10 @@ header{position:sticky;top:0;z-index:20;background:var(--pink)}
 .hero{background:var(--pink);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:stretch}
 .hero .say{padding:clamp(28px,6vw,96px) clamp(24px,4vw,64px) clamp(36px,6vw,96px) max(var(--gut),calc((100vw - 1320px)/2 + var(--gut)));align-self:center}
 .hero h1{font-size:clamp(46px,6vw,92px);font-weight:800;line-height:.94;letter-spacing:-.04em}
-/* headline lettered like the logo: script first letter, then a book serif */
-.hero .say h1{font:500 clamp(62px,7.4vw,112px)/.92 Garamond,Georgia,serif;letter-spacing:-.025em;padding-top:.36em}
-.hero h1 i{font:400 1.65em/.5 Script,cursive;color:#a3004a;letter-spacing:0;margin-right:-.1em}
+/* headline in script, like the P in the logo */
+.hero .say h1{font:400 clamp(38px,min(12.4vw,54px),54px)/1.08 Script,cursive;letter-spacing:0;color:#94003f;padding-top:.1em}
+@media(min-width:801px){.hero .say h1{font-size:clamp(46px,5.1vw,84px)}}
+.hero h1 span{display:block;white-space:nowrap}.hero h1 span+span{margin-top:.34em}
 .hero p{font-size:19px;margin-top:22px;max-width:30em}
 .hero .pic{position:relative;display:block;min-height:clamp(420px,52vw,680px)}
 .hero .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -153,8 +153,8 @@ footer p{margin-top:22px;display:flex;flex-wrap:wrap;gap:6px 28px;align-items:ce
 <main>
 <section class="page" id="p-home">
  <div class="hero">
-  <div class="say"><h1 aria-label="Too pretty to open."><span aria-hidden="true"><i>T</i>oo pretty<br>to open.</span></h1>
-   <p>Handmade gift baskets dressed in flowers, ribbon and a little sparkle. There's only one of each, so choose yours before someone else does.</p>
+  <div class="say"><h1 aria-label="Wrapped in elegance, made to impress. Thoughtfully made, gracefully given."><span aria-hidden="true">Wrapped in elegance, <br>made to impress.</span><span aria-hidden="true">Thoughtfully made, <br>gracefully given.</span></h1>
+   
    <div class="btns"><a class="btn main" href="#new-arrivals">Shop new arrivals</a><a class="btn" href="#contact">Plan my event</a></div></div>
   <a class="pic" href="#new-arrivals"><img src="img/new-peach-blossom-basket.jpg" alt="Peach Blossom and Nectar gift basket with peach roses"><span class="tag">$125</span></a>
  </div>

@@ -99,6 +99,8 @@ header{position:sticky;top:0;z-index:20;background:var(--white)}
 .phead{background:var(--pink);padding-block:clamp(36px,6vw,80px)}
 .phead h1{font-size:clamp(46px,8vw,112px);font-weight:800;letter-spacing:-.045em;line-height:.92}
 .phead p{font-size:19px;margin-top:18px;max-width:36em}
+.hero .say h1 a{color:inherit;text-decoration:none}.hero .say h1 a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.18em}
+.phead p.tagline{font:400 clamp(31px,9.6vw,60px)/1.15 Script,cursive;color:#000;max-width:none;margin-top:22px;padding-top:.1em}.phead .tagline span{display:inline-block}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(230px,46%),1fr));gap:30px 18px}
 .grid .tile{aspect-ratio:4/5;border-radius:6px}
 .grid figcaption{font-weight:600;margin-top:10px;line-height:1.3}.grid figcaption span{display:block;font-weight:400;font-size:15px;color:var(--soft)}
@@ -137,7 +139,9 @@ footer p{margin-top:22px;display:flex;flex-wrap:wrap;gap:6px 28px;align-items:ce
 #lbThumbs{position:absolute;left:0;right:0;bottom:10px;display:flex;gap:8px;overflow-x:auto;padding:4px 16px;justify-content:safe center}
 #lbThumbs button{position:static;flex:none;width:54px;height:54px;border-radius:4px;padding:0;overflow:hidden;opacity:.55}#lbThumbs button.on{opacity:1;outline:3px solid var(--pink)}
 #lbThumbs img{width:100%;height:100%;object-fit:cover}
-#lbOrder{position:absolute;bottom:82px;left:50%;transform:translateX(-50%);background:var(--pink);border-color:var(--pink);color:#000;white-space:nowrap}#lb.single #lbOrder{bottom:24px}
+#lbBuy{position:absolute;bottom:82px;left:12px;right:12px;display:flex;flex-wrap:wrap;gap:10px;justify-content:center}#lbBuy .btn{background:var(--pink);border-color:var(--pink);color:#000;white-space:nowrap}#lbBuy .btn[hidden]{display:none}#lbShip.btn{background:#fff!important;border-color:#fff!important}#lb.single #lbBuy{bottom:24px}
+@media(max-width:360px){#lb.buy{padding-top:168px}}
+@media(max-width:560px){#lb.buy{padding-bottom:156px}#lb.buy #lbBuy .btn{width:100%;max-width:340px;text-align:center;justify-content:center}}
 @media(min-width:801px){.hero{grid-template-columns:minmax(0,1fr) minmax(0,1.34fr);gap:clamp(16px,1.8vw,32px);align-items:center;padding:clamp(16px,2vw,28px) max(clamp(16px,1.8vw,28px),calc((100vw - 1470px)/2)) clamp(36px,4vw,60px)}
 .hero .say{padding:0}.hero .say h1{font-size:clamp(40px,5.3vw,80px)}
 .hero .pic{min-height:0;aspect-ratio:3/2;border-radius:6px;overflow:hidden}}
@@ -153,30 +157,30 @@ footer p{margin-top:22px;display:flex;flex-wrap:wrap;gap:6px 28px;align-items:ce
 <header><nav class="nav" aria-label="Main">
  <a class="brand" href="#home" aria-label="Petite Party Planning home"><img src="img/logo-wide.webp" width="1200" height="234" alt=""></a>
  <button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
- <div class="links" id="menu"><a href="#new-arrivals">New arrivals</a><a href="#party-favors">Party favors</a><a href="#buffets">Buffet designs</a><a href="#baskets">Baskets</a><a href="#holiday-decor">Holiday decor</a><a href="#contact" class="cta">Plan my event</a></div>
+ <div class="links" id="menu"><a href="#new-arrivals">New Arrivals</a><a href="#party-favors">Party Favors</a><a href="#buffets">Buffet Designs</a><a href="#baskets">Gift Baskets</a><a href="#holiday-decor">Holiday Decor</a><a href="#contact" class="cta">Plan My Event</a></div>
 </nav></header>
 <main>
 <section class="page" id="p-home">
  <div class="hero">
-  <div class="say"><h1><span>Wrapped in Elegance,</span> <span>Gracefully Given.</span></h1>
+  <div class="say"><h1><a href="#baskets">Gift Baskets</a></h1>
    
-   <div class="btns"><a class="btn main" href="#new-arrivals">Shop new arrivals</a><a class="btn" href="#contact">Plan my event</a></div></div>
+   <div class="btns"><a class="btn main" href="#new-arrivals">Shop New Arrivals</a><a class="btn" href="#contact">Plan My Event</a></div></div>
   <a class="pic" href="#new-arrivals"><img src="img/new-peach-blossom-basket.jpg" alt="Peach Blossom and Nectar gift basket with peach roses"></a>
  </div>
- <div class="sec"><div class="wrap"><h2>New arrivals</h2><p class="lead">Gift sets that are ready to go. Tap one to see it up close and buy it.</p>
+ <div class="sec"><div class="wrap"><h2>New Arrivals</h2><p class="lead">Gift sets that are ready to go. Tap one to see it up close and buy it.</p>
   <div class="shop js-shop"></div>
-  <div class="after"><a class="btn main js-store" href="#new-arrivals" hidden>Shop all and buy online</a><p>Pick up at a public meeting spot in the Miramar area. We'll text you the place and time after you order. Gift sets are put together by Petite Party Planning. We are not affiliated with Bath &amp; Body Works.</p></div></div></div>
+  <div class="after"><a class="btn main js-store" href="#new-arrivals" hidden>Shop all and buy online</a><p>Pick up at a public meeting spot in the Miramar area, or have it delivered in Miami-Dade or Broward for $8. We'll text you the place and time after you order. Gift sets are put together by Petite Party Planning. We are not affiliated with Bath &amp; Body Works.</p></div></div></div>
  <div class="sec make"><div class="wrap"><h2>Made for your party</h2><div class="rows" id="rows"></div></div></div>
  <div class="sec"><div class="wrap"><h2>How it works</h2><ol class="steps">
   <li><b>1</b><h3>Tell us about it</h3><p>Send your date, theme, colors and guest count.</p></li>
   <li><b>2</b><h3>We design it</h3><p>Our team plans it to match and confirms the details with you.</p></li>
   <li><b>3</b><h3>You celebrate</h3><p>Everything arrives styled and ready.</p></li></ol></div></div>
- <div class="sec ask"><div class="wrap"><h2>When is your party?</h2><div class="btns"><a class="btn main" href="#contact">Plan my event</a></div></div></div>
+ <div class="sec ask"><div class="wrap"><h2>When is your party?</h2><div class="btns"><a class="btn main" href="#contact">Plan My Event</a></div></div></div>
 </section>
-<section class="page" id="p-new-arrivals"><div class="phead"><div class="wrap"><h1>New arrivals</h1><p>Gift sets that are ready to go. Tap one to see it up close and buy it.</p></div></div><div class="sec"><div class="wrap"><div class="shop js-shop"></div>
-  <div class="after"><a class="btn main js-store" href="#new-arrivals" hidden>Shop all and buy online</a><p>Pick up at a public meeting spot in the Miramar area. We'll text you the place and time after you order. Gift sets are put together by Petite Party Planning. We are not affiliated with Bath &amp; Body Works.</p></div></div></div></section>
+<section class="page" id="p-new-arrivals"><div class="phead"><div class="wrap"><h1>New Arrivals</h1><p>Gift sets that are ready to go. Tap one to see it up close and buy it.</p></div></div><div class="sec"><div class="wrap"><div class="shop js-shop"></div>
+  <div class="after"><a class="btn main js-store" href="#new-arrivals" hidden>Shop all and buy online</a><p>Pick up at a public meeting spot in the Miramar area, or have it delivered in Miami-Dade or Broward for $8. We'll text you the place and time after you order. Gift sets are put together by Petite Party Planning. We are not affiliated with Bath &amp; Body Works.</p></div></div></div></section>
 <section class="page" id="p-party-favors"></section><section class="page" id="p-buffets"></section><section class="page" id="p-baskets"></section><section class="page" id="p-holiday-decor"></section>
-<section class="page" id="p-contact"><div class="phead"><div class="wrap"><h1>Plan my event</h1><p>Tell us about your celebration and what you need. We serve Miami-Dade and Broward.</p></div></div>
+<section class="page" id="p-contact"><div class="phead"><div class="wrap"><h1>Plan My Event</h1><p>Tell us about your celebration and what you need. We serve Miami-Dade and Broward.</p></div></div>
  <div class="sec"><div class="wrap cgrid">
   <div><h2>Talk to us</h2><div class="reach"><a href="tel:+19543912943">Call<b>954.391.2943</b></a><a href="sms:+19543912943">Text<b>954.391.2943</b></a><a href="https://www.instagram.com/petitepartyplanning/" target="_blank" rel="noopener">Message us on Instagram<b>@petitepartyplanning</b></a></div></div>
   <div><h2>Send your event details</h2><p class="lead">Fill this out and tap “Send by text.” It opens a text to our team with your details filled in.</p>
@@ -225,31 +229,31 @@ footer p{margin-top:22px;display:flex;flex-wrap:wrap;gap:6px 28px;align-items:ce
  <div id="lbHead"></div>
  <img id="lbImg" alt="">
  <div id="lbThumbs"></div>
- <a id="lbOrder" class="btn main" href="#contact">Order something like this</a>
+ <div id="lbBuy"><a id="lbOrder" class="btn main" href="#contact">Order something like this</a><a id="lbShip" class="btn main" href="#contact" hidden>Deliver</a></div>
  <button id="lbX" aria-label="Close">✕</button>
  <button id="lbP" aria-label="Previous photo">‹</button>
  <button id="lbN" aria-label="Next photo">›</button>
 </div>
-<!-- NEW ARRIVALS: newest first. "price" e.g. "$45"; "buy" = the item's online checkout link. With a link the button becomes Buy now. -->
-<script id="photos" type="application/json">{"new-arrivals": [{"title": "Peach Blossom & Nectar Basket", "photos": ["img/new-peach-blossom-basket.jpg"], "desc": "Candle and body care tucked in with peach flowers in a lined basket.", "wide": true, "price": "$125", "buy": ""},
- {"title": "A Thousand Wishes Basket", "photos": ["img/new-thousand-wishes-basket.jpg"], "desc": "Candle and body care with purple flowers, wrapped and ready to give.", "wide": true, "price": "$125", "buy": ""},
- {"title": "Champagne Toast Gift Box", "photos": ["img/new-champagne-toast.jpg"], "desc": "Fragrance mist, body cream and hand gel in a clear gift box.", "wide": false, "price": "$20", "buy": ""},
- {"title": "Winter Candy Apple Gift Box", "photos": ["img/new-winter-candy-apple.jpg"], "desc": "Fragrance mist, body cream and hand gel, finished with red ribbon.", "wide": false, "price": "$20", "buy": ""},
- {"title": "A Thousand Wishes Gift Jar", "photos": ["img/new-thousand-wishes-jar.jpg"], "desc": "Candle, fragrance mist and hand gel in a round jar with a gold lid.", "wide": false, "price": "$25", "buy": ""},
- {"title": "Into the Night Gift Box", "photos": ["img/new-into-the-night.jpg"], "desc": "Body cream and fragrance mist in a clear gift box.", "wide": false, "price": "$20", "buy": ""},
- {"title": "Warm Vanilla Sugar Gift Box", "photos": ["img/new-warm-vanilla-sugar.jpg"], "desc": "Fragrance mist and body care in a clear gift box.", "wide": false, "price": "$20", "buy": ""},
- {"title": "Gingham Gorgeous Gift Set", "photos": ["img/new-gingham-gorgeous.jpg"], "desc": "Body cream, fragrance mist and hand sanitizer spray.", "wide": false, "price": "$20", "buy": ""},
- {"title": "Blue Ribbon Gift Box", "photos": ["img/new-blue-gift-box.jpg"], "desc": "Fragrance mist, body cream and hand gel, finished with blue ribbon.", "wide": false, "price": "$20", "buy": ""}],
+<!-- NEW ARRIVALS: newest first. "price" e.g. "$45"; "buy" = its Square pay page for pickup, "ship" = its Square pay page with $8 delivery. Each pay page works for one sale. Empty "buy" = Text us to buy. -->
+<script id="photos" type="application/json">{"new-arrivals": [{"title": "Peach Blossom & Nectar Basket", "photos": ["img/new-peach-blossom-basket.jpg"], "desc": "Candle and body care tucked in with peach flowers in a lined basket.", "wide": true, "price": "$125", "buy": "https://square.link/u/n4gJ1SMc", "ship": "https://square.link/u/6osKemFz"},
+ {"title": "A Thousand Wishes Basket", "photos": ["img/new-thousand-wishes-basket.jpg"], "desc": "Candle and body care with purple flowers, wrapped and ready to give.", "wide": true, "price": "$125", "buy": "https://square.link/u/KwWFIXzV", "ship": "https://square.link/u/naeKaaiq"},
+ {"title": "Champagne Toast Gift Box", "photos": ["img/new-champagne-toast.jpg"], "desc": "Fragrance mist, body cream and hand gel in a clear gift box.", "wide": false, "price": "$20", "buy": "https://square.link/u/UheFcqan", "ship": "https://square.link/u/fM8h8iSh"},
+ {"title": "Winter Candy Apple Gift Box", "photos": ["img/new-winter-candy-apple.jpg"], "desc": "Fragrance mist, body cream and hand gel, finished with red ribbon.", "wide": false, "price": "$20", "buy": "https://square.link/u/NUz5NRZv", "ship": "https://square.link/u/YLq7hpvS"},
+ {"title": "A Thousand Wishes Gift Jar", "photos": ["img/new-thousand-wishes-jar.jpg"], "desc": "Candle, fragrance mist and hand gel in a round jar with a gold lid.", "wide": false, "price": "$25", "buy": "https://square.link/u/w4x3JULK", "ship": "https://square.link/u/FJd8iuuO"},
+ {"title": "Into the Night Gift Box", "photos": ["img/new-into-the-night.jpg"], "desc": "Body cream and fragrance mist in a clear gift box.", "wide": false, "price": "$20", "buy": "https://square.link/u/yCMlrNYM", "ship": "https://square.link/u/qj9PrKe9"},
+ {"title": "Warm Vanilla Sugar Gift Box", "photos": ["img/new-warm-vanilla-sugar.jpg"], "desc": "Fragrance mist and body care in a clear gift box.", "wide": false, "price": "$20", "buy": "https://square.link/u/ueZeMpHA", "ship": "https://square.link/u/vlcbjOUE"},
+ {"title": "Gingham Gorgeous Gift Set", "photos": ["img/new-gingham-gorgeous.jpg"], "desc": "Body cream, fragrance mist and hand sanitizer spray.", "wide": false, "price": "$20", "buy": "https://square.link/u/xAUIYTCF", "ship": "https://square.link/u/8WOE1qxb"},
+ {"title": "Blue Ribbon Gift Box", "photos": ["img/new-blue-gift-box.jpg"], "desc": "Fragrance mist, body cream and hand gel, finished with blue ribbon.", "wide": false, "price": "$20", "buy": "https://square.link/u/9M5K8FDO", "ship": "https://square.link/u/aE5bMGfU"}],
 "party-favors": [{"title": "Mickey Mouse Clubhouse Birthday Favors", "photos": ["img/favors-mickey-1.jpg", "img/favors-mickey-2.jpg", "img/favors-mickey-3.jpg"]}, {"title": "Pink Satin Ribbon Favor Boxes", "photos": ["img/favors-pink-box.jpg"]}], "buffets": [{"title": "Pink & Sage Celebration Setup", "photos": ["img/buffet-pink-sage-1.jpg", "img/buffet-pink-sage-2.jpg", "img/favors-pink-box.jpg"]}], "baskets": [{"title": "Sweetest Song Spa Basket", "photos": ["img/basket-sweetest-song.jpg"]}, {"title": "Mother's Day Gift Basket", "photos": ["img/basket-mothers-day.jpg"]}, {"title": "Teddy Bear & Chocolates Gift", "photos": ["img/basket-teddy.jpg"]}, {"title": "Holiday Gift Baskets", "photos": ["img/basket-holiday-1.jpg", "img/basket-holiday-2.jpg"]}, {"title": "Corporate & Spirits Baskets", "photos": ["img/basket-corporate-1.jpg", "img/basket-corporate-2.jpg", "img/basket-corporate-3.jpg", "img/basket-corporate-4.jpg"]}], "holiday-decor": [{"title": "Black & Silver Bling Christmas", "photos": ["img/holiday-ornament.jpg", "img/holiday-trees.jpg"]}]}</script>
 <script src="live.js"></script>
 <script>
 {
 const PH=JSON.parse(document.getElementById('photos').textContent);
 const CATS=[
- {id:'party-favors',title:'Party favors',blurb:'Take-home treats and keepsakes, themed and packaged to match your party.'},
- {id:'buffets',title:'Buffet designs',blurb:'Dessert tables and full buffets, styled from the backdrop down.'},
- {id:'baskets',title:'Baskets',blurb:'Handmade gift baskets for birthdays, holidays and clients.'},
- {id:'holiday-decor',title:'Holiday decor',blurb:'Glam trees, rhinestone ornaments and seasonal styling for your home or event.'}
+ {id:'party-favors',title:'Party Favors',blurb:'Take-home treats and keepsakes, themed and packaged to match your party.'},
+ {id:'buffets',title:'Buffet Designs',blurb:'Dessert tables and full buffets, styled from the backdrop down.'},
+ {id:'baskets',title:'Gift Baskets',tag:'<span>Wrapped in Elegance,</span> <span>Gracefully Given.</span>',blurb:'Handmade gift baskets for birthdays, holidays and clients.'},
+ {id:'holiday-decor',title:'Holiday Decor',blurb:'Glam trees, rhinestone ornaments and seasonal styling for your home or event.'}
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const cover=a=>a.cover||a.photos[0];
@@ -267,7 +271,7 @@ if(STORE)document.querySelectorAll('.js-store').forEach(e=>{e.href=STORE;e.hidde
 drawRows();
 const drawCats=()=>CATS.forEach(c=>{
  const n=x=>x===1?'1 photo':x+' photos';
- document.getElementById('p-'+c.id).innerHTML='<div class="phead"><div class="wrap"><h1>'+c.title+'</h1><p>'+c.blurb+'</p></div></div><div class="sec"><div class="wrap"><div class="grid">'+(PH[c.id]||[]).map((a,i)=>'<figure><button class="tile" data-cat="'+c.id+'" data-i="'+i+'" aria-label="Open '+esc(a.title)+', '+n(a.photos.length)+'"><img loading="lazy" src="'+esc(cover(a))+'" alt=""></button><figcaption>'+esc(a.title)+'<span>'+n(a.photos.length)+'</span></figcaption></figure>').join('')+'</div><div class="more"><a class="btn main" href="#contact">Plan my event</a>'+CATS.filter(o=>o.id!==c.id).map(o=>'<a class="btn" href="#'+o.id+'">'+o.title+'</a>').join('')+'</div></div></div>';
+ document.getElementById('p-'+c.id).innerHTML='<div class="phead"><div class="wrap"><h1>'+c.title+'</h1>'+(c.tag?'<p class="tagline">'+c.tag+'</p>':'')+'<p>'+c.blurb+'</p></div></div><div class="sec"><div class="wrap"><div class="grid">'+(PH[c.id]||[]).map((a,i)=>'<figure><button class="tile" data-cat="'+c.id+'" data-i="'+i+'" aria-label="Open '+esc(a.title)+', '+n(a.photos.length)+'"><img loading="lazy" src="'+esc(cover(a))+'" alt=""></button><figcaption>'+esc(a.title)+'<span>'+n(a.photos.length)+'</span></figcaption></figure>').join('')+'</div><div class="more"><a class="btn main" href="#contact">Plan My Event</a>'+CATS.filter(o=>o.id!==c.id).map(o=>'<a class="btn" href="#'+o.id+'">'+o.title+'</a>').join('')+'</div></div></div>';
 });
 
 drawCats();
@@ -316,7 +320,8 @@ function show(){const n=cur.photos.length;const ref=cur.photos[idx],me=cur;if(re
 document.addEventListener('click',e=>{const it=e.target.closest('.item'),t=e.target.closest('.tile')||(it&&it.querySelector('.tile'));if(!t)return;cur=PH[t.dataset.cat][+t.dataset.i];idx=0;
  const sale=t.dataset.cat==='new-arrivals',o=document.getElementById('lbOrder');lb.classList.toggle('buy',sale);
  /* with a checkout link the button is Buy now, otherwise it opens a text to us */
- o.textContent=!sale?'Order something like this':cur.buy?'Buy now':'Text us to buy';
+ o.textContent=!sale?'Order something like this':cur.buy?'Buy now, pick up '+cur.price:'Text us to buy';
+ const sh=document.getElementById('lbShip');sh.hidden=!(sale&&cur.ship);if(cur.ship){sh.href=cur.ship;sh.textContent='Buy now, delivered $'+(+cur.price.slice(1)+8)}
  o.href=!sale?'#contact':cur.buy||'sms:+19543912943?&body='+encodeURIComponent('Hi! I would like to buy the '+cur.title+' from your website'+(cur.price?' for '+cur.price:'')+'. Is it available?');
  lbTh.innerHTML=cur.photos.length>1?cur.photos.map((s,i)=>'<button data-k="'+i+'" aria-label="Photo '+(i+1)+'"><img src="'+esc(s.startsWith('pic:')?BLANK:s)+'" alt=""></button>').join(''):'';
  if(cur.photos.length>1)cur.photos.forEach((s,i)=>{if(s.startsWith('pic:')){const im=lbTh.children[i].firstChild;getPic(s).then(d=>{if(d)im.src=d})}});

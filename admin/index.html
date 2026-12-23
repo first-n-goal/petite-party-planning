@@ -57,7 +57,7 @@ input[type=file]:focus-visible+.b{outline:3px solid #d1005c;outline-offset:3px}
 <script>
 {
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const SEC=[['party-favors','Party favors'],['buffets','Buffet designs'],['baskets','Baskets'],['holiday-decor','Holiday decor']];
+const SEC=[['party-favors','Party Favors'],['buffets','Buffet Designs'],['baskets','Gift Baskets'],['holiday-decor','Holiday Decor']];
 let S,sec=SEC[0][0],all=[],picked=[],extra=[],open=null,busy=false,built=null,pics={},sayT;
 const say=(t,bad,stay)=>{const e=$('say');clearTimeout(sayT);e.textContent=t;e.className=bad?'bad':'';e.hidden=!t;if(t&&!stay)sayT=setTimeout(()=>e.hidden=true,bad?9000:4500)};
 const nid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);

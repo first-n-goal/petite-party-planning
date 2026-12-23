@@ -99,6 +99,7 @@ header{position:sticky;top:0;z-index:20;background:var(--white)}
 .phead{background:var(--pink);padding-block:clamp(36px,6vw,80px)}
 .phead h1{font-size:clamp(46px,8vw,112px);font-weight:800;letter-spacing:-.045em;line-height:.92}
 .phead p{font-size:19px;margin-top:18px;max-width:36em}
+.phead p.tagline{font:400 clamp(31px,9.6vw,60px)/1.15 Script,cursive;color:#000;max-width:none;margin-top:22px;padding-top:.1em}.phead .tagline span{display:inline-block}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(230px,46%),1fr));gap:30px 18px}
 .grid .tile{aspect-ratio:4/5;border-radius:6px}
 .grid figcaption{font-weight:600;margin-top:10px;line-height:1.3}.grid figcaption span{display:block;font-weight:400;font-size:15px;color:var(--soft)}
@@ -247,7 +248,7 @@ const PH=JSON.parse(document.getElementById('photos').textContent);
 const CATS=[
  {id:'party-favors',title:'Party Favors',blurb:'Take-home treats and keepsakes, themed and packaged to match your party.'},
  {id:'buffets',title:'Buffet Designs',blurb:'Dessert tables and full buffets, styled from the backdrop down.'},
- {id:'baskets',title:'Gift Baskets',blurb:'Handmade gift baskets for birthdays, holidays and clients.'},
+ {id:'baskets',title:'Gift Baskets',tag:'<span>Wrapped in Elegance,</span> <span>Gracefully Given.</span>',blurb:'Handmade gift baskets for birthdays, holidays and clients.'},
  {id:'holiday-decor',title:'Holiday Decor',blurb:'Glam trees, rhinestone ornaments and seasonal styling for your home or event.'}
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -264,7 +265,7 @@ if(STORE)document.querySelectorAll('.js-store').forEach(e=>{e.href=STORE;e.hidde
 
 CATS.forEach(c=>{
  const n=x=>x===1?'1 photo':x+' photos';
- document.getElementById('p-'+c.id).innerHTML='<div class="phead"><div class="wrap"><h1>'+c.title+'</h1><p>'+c.blurb+'</p></div></div><div class="sec"><div class="wrap"><div class="grid">'+(PH[c.id]||[]).map((a,i)=>'<figure><button class="tile" data-cat="'+c.id+'" data-i="'+i+'" aria-label="Open '+esc(a.title)+', '+n(a.photos.length)+'"><img loading="lazy" src="'+esc(a.photos[0])+'" alt=""></button><figcaption>'+esc(a.title)+'<span>'+n(a.photos.length)+'</span></figcaption></figure>').join('')+'</div><div class="more"><a class="btn main" href="#contact">Plan My Event</a>'+CATS.filter(o=>o.id!==c.id).map(o=>'<a class="btn" href="#'+o.id+'">'+o.title+'</a>').join('')+'</div></div></div>';
+ document.getElementById('p-'+c.id).innerHTML='<div class="phead"><div class="wrap"><h1>'+c.title+'</h1>'+(c.tag?'<p class="tagline">'+c.tag+'</p>':'')+'<p>'+c.blurb+'</p></div></div><div class="sec"><div class="wrap"><div class="grid">'+(PH[c.id]||[]).map((a,i)=>'<figure><button class="tile" data-cat="'+c.id+'" data-i="'+i+'" aria-label="Open '+esc(a.title)+', '+n(a.photos.length)+'"><img loading="lazy" src="'+esc(a.photos[0])+'" alt=""></button><figcaption>'+esc(a.title)+'<span>'+n(a.photos.length)+'</span></figcaption></figure>').join('')+'</div><div class="more"><a class="btn main" href="#contact">Plan My Event</a>'+CATS.filter(o=>o.id!==c.id).map(o=>'<a class="btn" href="#'+o.id+'">'+o.title+'</a>').join('')+'</div></div></div>';
 });
 
 /* routing */

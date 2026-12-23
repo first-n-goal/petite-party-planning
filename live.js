@@ -1,1 +1,1 @@
-window.PPP_LIVE=null;
+window.PPP_LIVE={apiKey:"AIzaSyCdeRSGGE5PSam5a6JwW70aVYax2sP4VYg",projectId:"petite-party-planning",authDomain:"petite-party-planning.firebaseapp.com",appId:"1:879327183292:web:b2f3fa869c85dedc692bb9"};

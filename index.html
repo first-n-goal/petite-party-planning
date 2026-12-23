@@ -249,6 +249,9 @@ footer p{margin-top:22px;display:flex;flex-wrap:wrap;gap:6px 28px;align-items:ce
 <script>
 {
 const PH=JSON.parse(document.getElementById('photos').textContent);
+/* Buy now buttons. false = everything goes back to "Text us to buy" and the pay pages stay out of sight. */
+const PAY=false;
+if(!PAY)PH['new-arrivals'].forEach(a=>{a.buy='';a.ship=''});
 const CATS=[
  {id:'party-favors',title:'Party Favors',blurb:'Take-home treats and keepsakes, themed and packaged to match your party.'},
  {id:'buffets',title:'Buffet Designs',blurb:'Dessert tables and full buffets, styled from the backdrop down.'},
